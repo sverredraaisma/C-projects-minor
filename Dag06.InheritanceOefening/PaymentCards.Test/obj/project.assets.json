@@ -411,6 +411,16 @@
         "build": {
           "build/net6.0/xunit.runner.visualstudio.props": {}
         }
+      },
+      "PaymentCards/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v9.0",
+        "compile": {
+          "bin/placeholder/PaymentCards.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/PaymentCards.dll": {}
+        }
       }
     }
   },
@@ -932,12 +942,17 @@
         "xunit.runner.visualstudio.2.8.2.nupkg.sha512",
         "xunit.runner.visualstudio.nuspec"
       ]
+    },
+    "PaymentCards/1.0.0": {
+      "type": "project",
+      "path": "../PaymentCards/PaymentCards.csproj",
+      "msbuildProject": "../PaymentCards/PaymentCards.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net9.0": [
-      "../PaymentCards/PaymentCards.csproj",
       "Microsoft.NET.Test.Sdk >= 17.12.0",
+      "PaymentCards >= 1.0.0",
       "coverlet.collector >= 6.0.2",
       "xunit >= 2.9.2",
       "xunit.runner.visualstudio >= 2.8.2"
@@ -950,11 +965,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
+      "projectUniqueName": "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
       "projectName": "PaymentCards.Test",
-      "projectPath": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
+      "projectPath": "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
       "packagesPath": "C:\\Users\\Sverr\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\obj\\",
+      "outputPath": "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -975,7 +990,11 @@
       "frameworks": {
         "net9.0": {
           "targetAlias": "net9.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj": {
+              "projectPath": "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj"
+            }
+          }
         }
       },
       "warningProperties": {
@@ -994,10 +1013,6 @@
       "net9.0": {
         "targetAlias": "net9.0",
         "dependencies": {
-          "../PaymentCards/PaymentCards.csproj": {
-            "target": "Package",
-            "version": "(, )"
-          },
           "Microsoft.NET.Test.Sdk": {
             "target": "Package",
             "version": "[17.12.0, )"
@@ -1034,26 +1049,5 @@
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.304/PortableRuntimeIdentifierGraph.json"
       }
     }
-  },
-  "logs": [
-    {
-      "code": "NU1604",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Project dependency ../PaymentCards/PaymentCards.csproj does not contain an inclusive lower bound. Include a lower bound in the dependency version to ensure consistent restore results.",
-      "libraryId": "../PaymentCards/PaymentCards.csproj",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v9.0"
-      ]
-    },
-    {
-      "code": "NU1101",
-      "level": "Error",
-      "message": "Unable to find package ../PaymentCards/PaymentCards.csproj. No packages exist with this id in source(s): C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
-      "libraryId": "../PaymentCards/PaymentCards.csproj",
-      "targetGraphs": [
-        "net9.0"
-      ]
-    }
-  ]
+  }
 }

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj": {}
+    "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj": {
+    "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj",
+        "projectUniqueName": "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj",
         "projectName": "PaymentCards",
-        "projectPath": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj",
+        "projectPath": "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\PaymentCards.csproj",
         "packagesPath": "C:\\Users\\Sverr\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\obj\\",
+        "outputPath": "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

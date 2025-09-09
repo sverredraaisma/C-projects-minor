@@ -1,6 +1,9 @@
 ﻿namespace PaymentCards;
+
+internal abstract class Card(double balance)
 {
-    internal class Card
-    {
-    }
+    public double Balance { get; protected set; } = balance;
+
+    public abstract void Pay(double amount);
+    
 }

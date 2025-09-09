@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "AQlJYPt66Nc=",
-  "success": false,
-  "projectFilePath": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
+  "dgSpecHash": "i4cjxvLqFDA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Sverr\\RiderProjects\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Sverr\\.nuget\\packages\\coverlet.collector\\6.0.2\\coverlet.collector.6.0.2.nupkg.sha512",
     "C:\\Users\\Sverr\\.nuget\\packages\\microsoft.codecoverage\\17.12.0\\microsoft.codecoverage.17.12.0.nupkg.sha512",
@@ -20,29 +20,5 @@
     "C:\\Users\\Sverr\\.nuget\\packages\\xunit.extensibility.execution\\2.9.2\\xunit.extensibility.execution.2.9.2.nupkg.sha512",
     "C:\\Users\\Sverr\\.nuget\\packages\\xunit.runner.visualstudio\\2.8.2\\xunit.runner.visualstudio.2.8.2.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1604",
-      "level": "Warning",
-      "message": "Project dependency ../PaymentCards/PaymentCards.csproj does not contain an inclusive lower bound. Include a lower bound in the dependency version to ensure consistent restore results.",
-      "projectPath": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
-      "warningLevel": 1,
-      "filePath": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
-      "libraryId": "../PaymentCards/PaymentCards.csproj",
-      "targetGraphs": [
-        ".NETCoreApp,Version=v9.0"
-      ]
-    },
-    {
-      "code": "NU1101",
-      "level": "Error",
-      "message": "Unable to find package ../PaymentCards/PaymentCards.csproj. No packages exist with this id in source(s): C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
-      "projectPath": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
-      "filePath": "C:\\Users\\Sverr\\source\\repos\\SverreDraaisma\\Dag06.InheritanceOefening\\PaymentCards.Test\\PaymentCards.Test.csproj",
-      "libraryId": "../PaymentCards/PaymentCards.csproj",
-      "targetGraphs": [
-        "net9.0"
-      ]
-    }
-  ]
+  "logs": []
 }
