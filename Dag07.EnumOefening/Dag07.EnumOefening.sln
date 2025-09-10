@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dag07.EnumOefening.Test", "Dag07.EnumOefening.Test\Dag07.EnumOefening.Test.csproj", "{1506F4E3-7793-40CF-A437-5E0AC919B8B8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EnumOefening", "EnumOefening\EnumOefening.csproj", "{5EDA10AE-CC8E-4A27-B8C0-7B313FD38C5B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1506F4E3-7793-40CF-A437-5E0AC919B8B8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1506F4E3-7793-40CF-A437-5E0AC919B8B8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1506F4E3-7793-40CF-A437-5E0AC919B8B8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1506F4E3-7793-40CF-A437-5E0AC919B8B8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5EDA10AE-CC8E-4A27-B8C0-7B313FD38C5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5EDA10AE-CC8E-4A27-B8C0-7B313FD38C5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5EDA10AE-CC8E-4A27-B8C0-7B313FD38C5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5EDA10AE-CC8E-4A27-B8C0-7B313FD38C5B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
