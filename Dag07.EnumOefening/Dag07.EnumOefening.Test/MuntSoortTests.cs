@@ -2,7 +2,7 @@
 
 namespace Dag07.EnumOefening.Test;
 
-public class UnitTest1
+public class MuntSoortTests
 {
     [Theory]
     [InlineData(MuntSoort.Euro, "geldig")]
