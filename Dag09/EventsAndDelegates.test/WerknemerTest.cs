@@ -35,4 +35,14 @@ public class WerknemerTest
         
         Assert.Equal(1030.30m, werknemer.Salaris);
     }
+    
+    [Fact]
+    public void SalarisIsChangedProperlyWhenReducingLeeftijd()
+    {
+        Werknemer werknemer = new("Sverre", 23, 1030.30m);
+        
+        werknemer.Leeftijd = 20;
+        
+        Assert.Equal(1000m, werknemer.Salaris);
+    }
 }

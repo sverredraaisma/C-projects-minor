@@ -7,8 +7,29 @@ public class Werknemer(string naam, int leeftijd, decimal salaris) : Persoon(naa
     protected override void OnLeeftijdChanged(LeeftijdChangedEventArgs e)
     {
         var differenceLeeftijd = e.NewLeeftijd - e.OldLeeftijd;
-        var salarisChangeMultiplier = Math.Pow(1.01, differenceLeeftijd);
-        Salaris = Math.Round(Salaris *(decimal)salarisChangeMultiplier, 2);
+        if (differenceLeeftijd == 0) return;
+        
+        var salarisChangeMultiplier = 1m;
+
+        if (differenceLeeftijd < 0)
+        {
+            for (var i = 0; i < -differenceLeeftijd; i++)
+            {
+                salarisChangeMultiplier /= 1.01m;
+            }
+        }
+        
+        else
+        {
+            for (var i = 0; i < differenceLeeftijd; i++)
+            {
+                salarisChangeMultiplier *= 1.01m;
+            }
+        }
+        
+        
+        
+        Salaris = Math.Round(Salaris * salarisChangeMultiplier, 2);
         base.OnLeeftijdChanged(e);
     }
 }
