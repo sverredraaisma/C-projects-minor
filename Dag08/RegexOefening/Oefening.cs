@@ -4,7 +4,7 @@ namespace RegexOefening;
 
 public class Oefening
 {
-    private static Regex _regex = new (@"^-?\d{0,3}(?:,\d{3})*\.\d{2}$", RegexOptions.Compiled);
+    private static Regex _regex = new (@"^-?\d{1,3}(?:,\d{3})*\.\d{2}$", RegexOptions.Compiled);
     
     private bool OefeningRegex(string input)
     {
