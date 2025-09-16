@@ -1,0 +1,8 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=cc3f1d5a_002D0732_002D4cc8_002D80ca_002Dff038795e919/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="UnitTest1" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;xUnit::7B6F29DD-C52B-4CA6-8C81-65C7A132EAA6::net9.0::PaymentCards.Test.UnitTest1&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::7B6F29DD-C52B-4CA6-8C81-65C7A132EAA6::net9.0::PaymentCards.Test.CardTest.CardInitializedWithCorrectBalance&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::7B6F29DD-C52B-4CA6-8C81-65C7A132EAA6::net9.0::PaymentCards.Test.CardTest&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

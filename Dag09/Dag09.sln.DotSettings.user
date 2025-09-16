@@ -1,0 +1,11 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=34a3dd0e_002Da773_002D47de_002Da00f_002Deddaefb27123/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="PersoonTest #2" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;xUnit::2FACEC56-53D8-4C82-BABC-C9B25C022AA5::net9.0::EventsAndDelegates.test.PersoonTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::2FACEC56-53D8-4C82-BABC-C9B25C022AA5::net9.0::EventsAndDelegates.test.WerknemerTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::2FACEC56-53D8-4C82-BABC-C9B25C022AA5::net9.0::EventsAndDelegates.test.PersoonWatcherTest&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=5617f00f_002D4d72_002D4b76_002Db393_002Dc3221c493337/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="PersoonTest" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Project Location="C:\Users\Sverr\RiderProjects\SverreDraaisma\Dag09\EventsAndDelegates.test" Presentation="&amp;lt;EventsAndDelegates.test&amp;gt;" /&gt;&#xD;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

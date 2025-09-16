@@ -1,2 +1,5 @@
 .vs
-.git
+.git/
+.idea/
+bin/
+obj/
