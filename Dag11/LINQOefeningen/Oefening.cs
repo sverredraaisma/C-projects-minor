@@ -1,6 +1,6 @@
 ﻿namespace LINQOefeningen;
 
-public class Oefeningen
+public class Oefening
 {
     public static int AantalVerschillendeNamen(List<string> namen) =>
         namen.Distinct().Count();

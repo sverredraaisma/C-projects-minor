@@ -1,6 +1,6 @@
 ﻿namespace LINQOefeningen.Test;
 
-public class OefeningenTest
+public class OefeningTest
 {
     [Theory]
     [InlineData(0)]
@@ -9,7 +9,7 @@ public class OefeningenTest
     [InlineData(2, "Sverre", "Stefan", "Sverre")]
     public void AantalVerschillendeNamen_GivesCorrectResult(int expectedResult, params string[] namen)
     {
-        var result = Oefeningen.AantalVerschillendeNamen([..namen]);
+        var result = Oefening.AantalVerschillendeNamen([..namen]);
 
         Assert.Equal(expectedResult, result);
     }
@@ -21,7 +21,7 @@ public class OefeningenTest
     [InlineData(2, "Aiden", "Stefan")]
     public void AantalNamenMetLetterMethod_GivesCorrectResult(int expectedResult, params string[] namen)
     {
-        var result = Oefeningen.AantalNamenMetLetterMethod([..namen], "a");
+        var result = Oefening.AantalNamenMetLetterMethod([..namen], "a");
 
         Assert.Equal(expectedResult, result);
     }
@@ -33,7 +33,7 @@ public class OefeningenTest
     [InlineData(2, "a", "Aiden", "Stefan")]
     public void AantalNamenMetLetterComprehension_GivesCorrectResult(int expectedResult, string letter, params string[] namen)
     {
-        var result = Oefeningen.AantalNamenMetLetterComprehension([..namen], letter);
+        var result = Oefening.AantalNamenMetLetterComprehension([..namen], letter);
 
         Assert.Equal(expectedResult, result);
     }
@@ -44,7 +44,7 @@ public class OefeningenTest
         List<string> namen = ["Aiden"];
         List<char> expectedResult = ['A'];
         
-        var result = Oefeningen.EersteLettersNaamMetLetterMethod(namen, "a");
+        var result = Oefening.EersteLettersNaamMetLetterMethod(namen, "a");
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
@@ -56,7 +56,7 @@ public class OefeningenTest
         List<string> namen = ["Aiden"];
         List<char> expectedResult = ['A'];
         
-        var result = Oefeningen.EersteLettersNaamMetLetterComprehension(namen, "a");
+        var result = Oefening.EersteLettersNaamMetLetterComprehension(namen, "a");
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
@@ -68,7 +68,7 @@ public class OefeningenTest
         List<string> namen = ["Aiden", "Sverre"];
         List<char> expectedResult = ['S'];
         
-        var result = Oefeningen.EersteLettersNaamMetLetterMethod(namen, "v");
+        var result = Oefening.EersteLettersNaamMetLetterMethod(namen, "v");
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
@@ -80,7 +80,7 @@ public class OefeningenTest
         List<string> namen = ["Aiden", "Sverre"];
         List<char> expectedResult = ['S'];
         
-        var result = Oefeningen.EersteLettersNaamMetLetterComprehension(namen, "v");
+        var result = Oefening.EersteLettersNaamMetLetterComprehension(namen, "v");
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
@@ -92,7 +92,7 @@ public class OefeningenTest
         List<string> namen = ["Aiden", "Sverre"];
         List<char> expectedResult = ['S', 'A'];
         
-        var result = Oefeningen.EersteLettersNaamMetLetterMethod(namen, "e");
+        var result = Oefening.EersteLettersNaamMetLetterMethod(namen, "e");
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
@@ -104,7 +104,7 @@ public class OefeningenTest
         List<string> namen = ["Aiden", "Sverre"];
         List<char> expectedResult = ['S', 'A'];
         
-        var result = Oefeningen.EersteLettersNaamMetLetterComprehension(namen, "e");
+        var result = Oefening.EersteLettersNaamMetLetterComprehension(namen, "e");
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
@@ -117,7 +117,7 @@ public class OefeningenTest
     [InlineData(12, "Sverre", "Stefan")]
     public void SomLengtesKortsteNamenMethod_GivesCorrectResult(int expectedResult, params string[] namen)
     {
-        var result = Oefeningen.SomLengtesKortsteNamenMethod([..namen]);
+        var result = Oefening.SomLengtesKortsteNamenMethod([..namen]);
         
         Assert.Equal(expectedResult, result);
     }
@@ -129,7 +129,7 @@ public class OefeningenTest
     [InlineData(12, "Sverre", "Stefan")]
     public void SomLengtesKortsteNamenComprehension_GivesCorrectResult(int expectedResult, params string[] namen)
     {
-        var result = Oefeningen.SomLengtesKortsteNamenComprehension([..namen]);
+        var result = Oefening.SomLengtesKortsteNamenComprehension([..namen]);
         
         Assert.Equal(expectedResult, result);
     }
@@ -137,7 +137,7 @@ public class OefeningenTest
     [Fact]
     public void AlleNamenMetDeMeestVoorkomendeLengteMethod_GivesNothingOnEmptyList()
     {
-        var result = Oefeningen.AlleNamenMetDeMeestVoorkomendeLengteMethod([]);
+        var result = Oefening.AlleNamenMetDeMeestVoorkomendeLengteMethod([]);
         
         Assert.Empty(result);
     }
@@ -148,7 +148,7 @@ public class OefeningenTest
         List<string> namen = ["Sverre"];
         List<string> expectedResult = ["Sverre"];
         
-        var result = Oefeningen.AlleNamenMetDeMeestVoorkomendeLengteMethod(namen);
+        var result = Oefening.AlleNamenMetDeMeestVoorkomendeLengteMethod(namen);
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
@@ -160,7 +160,7 @@ public class OefeningenTest
         List<string> namen = ["Sverre", "Stefan", "Erwin"];
         List<string> expectedResult = ["Sverre", "Stefan"];
         
-        var result = Oefeningen.AlleNamenMetDeMeestVoorkomendeLengteMethod(namen);
+        var result = Oefening.AlleNamenMetDeMeestVoorkomendeLengteMethod(namen);
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
@@ -169,7 +169,7 @@ public class OefeningenTest
     [Fact]
     public void AlleNamenMetDeMeestVoorkomendeLengteComprehension_GivesNothingOnEmptyList()
     {
-        var result = Oefeningen.AlleNamenMetDeMeestVoorkomendeLengteComprehension([]);
+        var result = Oefening.AlleNamenMetDeMeestVoorkomendeLengteComprehension([]);
         
         Assert.Empty(result);
     }
@@ -180,7 +180,7 @@ public class OefeningenTest
         List<string> namen = ["Sverre"];
         List<string> expectedResult = ["Sverre"];
         
-        var result = Oefeningen.AlleNamenMetDeMeestVoorkomendeLengteComprehension(namen);
+        var result = Oefening.AlleNamenMetDeMeestVoorkomendeLengteComprehension(namen);
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
@@ -192,7 +192,7 @@ public class OefeningenTest
         List<string> namen = ["Sverre", "Stefan", "Erwin"];
         List<string> expectedResult = ["Sverre", "Stefan"];
         
-        var result = Oefeningen.AlleNamenMetDeMeestVoorkomendeLengteComprehension(namen);
+        var result = Oefening.AlleNamenMetDeMeestVoorkomendeLengteComprehension(namen);
         
         foreach (var (expected, actual) in expectedResult.Zip(result))
             Assert.Equal(expected, actual);
