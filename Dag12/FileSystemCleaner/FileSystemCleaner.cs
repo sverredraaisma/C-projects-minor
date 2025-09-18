@@ -59,8 +59,15 @@ class FileSystemCleaner
     {
         foreach (var fileSystemInfo in Results.Targets)
         {
-            if (fileSystemInfo is DirectoryInfo directoryInfo) directoryInfo.Delete(true);
-            else fileSystemInfo.Delete();
+            try
+            {
+                if (fileSystemInfo is DirectoryInfo directoryInfo) directoryInfo.Delete(true);
+                else fileSystemInfo.Delete();
+            }
+            catch (Exception)
+            {
+                // ignored
+            }
         }
     }
 }
