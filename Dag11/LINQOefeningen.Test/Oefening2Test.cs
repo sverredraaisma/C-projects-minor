@@ -5,12 +5,21 @@ public class Oefening2Test
     [Fact]
     public void Oefening2Max_IsCorrect()
     {
-        Assert.Equal(66719, Oefening2.HighestCalorieCount(Oefening2.ReadDataFile()));
+        var data = Oefening2.ReadDataFile();
+        
+        var result = Oefening2.HighestCalorieCount(data);
+        
+        Assert.Equal(66719, result);
     }
     
     [Fact]
     public void Oefening2Top3_IsCorrect()
     {
-        Assert.Equal(198551, Oefening2.TopThreeCalorieCount(Oefening2.ReadDataFile()));
+        
+        var data = Oefening2.ReadDataFile();
+        
+        var result = Oefening2.TopThreeCalorieCount(data);
+        
+        Assert.Equal(198551, result);
     }
 }
