@@ -11,7 +11,7 @@ public class ReceptConfiguration : IEntityTypeConfiguration<Recept>
     {
         builder.ToTable("recepten");
         builder.HasKey(r => r.ReceptNummer);
-        builder.Property(r => r.ReceptNummer).HasColumnType("bigint");
+        builder.Property(r => r.ReceptNummer);
         builder.Property(r => r.Naam).IsRequired().HasMaxLength(200);
         builder.Property(r => r.ReceptNummer).IsRequired();
         builder.Property(r => r.KeukenId).IsRequired().HasColumnName("keuken_id");

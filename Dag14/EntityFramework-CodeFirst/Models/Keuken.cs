@@ -7,7 +7,7 @@ namespace EntityFramework_CodeFirst.Models;
 public class Keuken
 {
     // [Key]
-    public int Id { get; set; }
+    public int? Id { get; set; }
     // [MaxLength(50)]
     // [Required]
     public string Naam { get; set; }

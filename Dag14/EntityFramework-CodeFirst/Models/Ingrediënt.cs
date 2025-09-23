@@ -8,7 +8,7 @@ public class Ingrediënt
 {
     //[Key]
     //[Column(TypeName = "bigint")]
-    public long Id { get; set; }
+    public long? Id { get; set; }
     
     // [Required]
     // [MaxLength(200)]

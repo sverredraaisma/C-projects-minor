@@ -8,7 +8,6 @@ public class ReceptenContext(DbContextOptions<ReceptenContext> options) : DbCont
 {
     public DbSet<Recept> Recepten { get; set; }
     public DbSet<Keuken> Keukens { get; set; }
-    public DbSet<Ingrediënt> Ingrediënten { get; set; }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

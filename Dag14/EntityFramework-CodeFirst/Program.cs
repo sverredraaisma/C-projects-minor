@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using System.Collections.Generic;
 using EntityFramework_CodeFirst.Models;
 
 namespace EntityFramework_CodeFirst;
@@ -23,7 +22,7 @@ public class Program
         Console.WriteLine("Database has been created");
     }
     
-    private static void FillTestData(ReceptenContext context)
+    public static void FillTestData(ReceptenContext context)
     {
         var keukens = new List<Keuken>
         {

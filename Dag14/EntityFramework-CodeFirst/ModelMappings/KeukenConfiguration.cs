@@ -10,7 +10,8 @@ public class KeukenConfiguration : IEntityTypeConfiguration<Keuken>
     {
         builder.ToTable("keuken");
         builder.HasKey(k => k.Id);
-        builder.Property(k => k.Id).HasColumnType("int");
+        builder.Property(k => k.Id);
+        builder.HasIndex(k => k.Naam).IsUnique();
         builder.Property(k => k.Naam).IsRequired().HasMaxLength(50);
         builder.HasMany(k => k.Recepten)
             .WithOne(r => r.Keuken)

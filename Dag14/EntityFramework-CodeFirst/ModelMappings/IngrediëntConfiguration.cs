@@ -10,7 +10,7 @@ public class IngrediëntConfiguration : IEntityTypeConfiguration<Ingrediënt>
     {
         builder.ToTable("ingrediënten");
         builder.HasKey(i => i.Id);
-        builder.Property(i => i.Id).HasColumnType("bigint");
+        builder.Property(i => i.Id);
         builder.Property(i => i.Naam).IsRequired().HasMaxLength(200);
         builder.Property(i => i.Hoeveelheid);
         builder.Property(i => i.Eenheid).IsRequired();

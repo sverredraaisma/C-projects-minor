@@ -10,7 +10,7 @@ public class Recept
 {
     // [Key]
     // [Column(TypeName = "bigint")]
-    public long ReceptNummer { get; set; }
+    public long? ReceptNummer { get; set; }
     
     // [Required]
     // [MaxLength(200)]
