@@ -3,12 +3,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EntityFramework_CodeFirst.Models;
 
-[Table("keuken")]
+// [Table("keuken")]
 public class Keuken
 {
-    [Key]
+    // [Key]
     public int Id { get; set; }
-    [MaxLength(50)]
-    [Required]
+    // [MaxLength(50)]
+    // [Required]
     public string Naam { get; set; }
+    
+    public virtual ICollection<Recept> Recepten { get; set; }
 }

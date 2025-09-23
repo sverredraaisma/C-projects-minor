@@ -3,24 +3,24 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EntityFramework_CodeFirst.Models;
 
-[Table("ingrediënten")]
+// [Table("ingrediënten")]
 public class Ingrediënt
 {
-    [Key]
-    [Column(TypeName = "bigint")]
+    //[Key]
+    //[Column(TypeName = "bigint")]
     public long Id { get; set; }
     
-    [Required]
-    [MaxLength(200)]
+    // [Required]
+    // [MaxLength(200)]
     public string Naam { get; set; }
     
     public int? Hoeveelheid { get; set; }
     
-    [Required]
+    // [Required]
     public string Eenheid { get; set; }
     
-    [ForeignKey(nameof(ReceptNummer))]
+    // [ForeignKey(nameof(ReceptNummer))]
     public virtual Recept Recept { get; set; }
-    [Required]
+    // [Required]
     public long ReceptNummer { get; set; }
 }
