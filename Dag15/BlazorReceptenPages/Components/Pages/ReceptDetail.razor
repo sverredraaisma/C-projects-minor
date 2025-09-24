@@ -1,0 +1,19 @@
+@page "/recept/{Id:int}"
+@page "/recept/{Id:int}/{Title}"
+@rendermode InteractiveServer
+<h1>Recept voor @Recept?.Naam</h1>
+<p>
+    (@Recept?.Keuken?.Naam keuken)
+</p>
+<div>
+    Ingrediënten:
+    <ul>
+        @foreach (var ingredient in Recept?.Ingrediënten ?? [])
+        {
+            <li>
+                @ingredient.Hoeveelheid @ingredient.Eenheid @ingredient.Naam
+            </li>
+        }
+    </ul>
+    <button class="btn btn-primary" @onclick="ReturnToRecepten">Terug naar receptenpagina</button>
+</div>

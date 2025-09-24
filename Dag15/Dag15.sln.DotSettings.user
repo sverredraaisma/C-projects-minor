@@ -3,5 +3,6 @@
 	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=97bbbdcb_002D5f76_002D40e3_002Da55c_002D7a23b4926147/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="ReceptenTest" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;TestAncestor&gt;&#xD;
     &lt;TestId&gt;xUnit::A8E83E8D-0604-4F34-8279-34099BE345CC::net9.0::BlazorReceptenPages.Test.Components.Pages.ReceptenPageTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::A8E83E8D-0604-4F34-8279-34099BE345CC::net9.0::BlazorReceptenPages.Test.Components.Pages.ReceptDetailTest&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
