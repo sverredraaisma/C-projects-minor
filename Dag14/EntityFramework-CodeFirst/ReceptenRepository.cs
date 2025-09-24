@@ -15,7 +15,11 @@ public class ReceptenRepository(ReceptenContext receptenContext) : IReceptenRepo
 
     public void Insert(Recept recept)
     {
-        Keuken? keuken = receptenContext.Keukens.Where(k => recept.Keuken != null && k.Naam == recept.Keuken.Naam);
+        if (recept.Keuken != null){
+            var keuken = receptenContext.Keukens.FirstOrDefault(k => k.Naam == recept.Keuken.Naam);
+            if (keuken != null) recept.Keuken = keuken;
+        }
+        
         receptenContext.Recepten.Add(recept);
         receptenContext.SaveChanges();
     }

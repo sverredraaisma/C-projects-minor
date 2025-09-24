@@ -76,8 +76,9 @@ public class ReceptenRepositoryTest : IDisposable, IAsyncDisposable
     public void GetAll_ShouldReturnAllRecepten_WithTheSameKeukenAsTheSameObject()
     {
         using var arrangeContext = new ReceptenContext(_options);
-        arrangeContext.Recepten.AddRange(GetTestRecept(), GetTestRecept());
-        arrangeContext.SaveChanges();
+        var arrangeRepository = new ReceptenRepository(arrangeContext);
+        arrangeRepository.Insert(GetTestRecept());
+        arrangeRepository.Insert(GetTestRecept());
         
         using var context = new ReceptenContext(_options);
         var repository = new ReceptenRepository(context);
