@@ -33,12 +33,18 @@ public class ReceptenRepository(ReceptenContext receptenContext) : IReceptenRepo
 
     public Recept GetReceptenByNaam(string deelVanNaam)
     {
-        throw new NotImplementedException();
+        return receptenContext.Recepten
+            .Include(r => r.Keuken)
+            .Include(r => r.Ingrediënten)
+            .First(r => r.Naam.Contains(deelVanNaam));
     }
 
     public IEnumerable<Recept> GetAllReceptenByKeuken(string keuken)
     {
-        throw new NotImplementedException();
+        return receptenContext.Recepten
+            .Include(r => r.Keuken)
+            .Include(r => r.Ingrediënten)
+            .Where(r => r.Keuken != null && r.Keuken.Naam == keuken);
     }
 
     public void Update(Recept recept)

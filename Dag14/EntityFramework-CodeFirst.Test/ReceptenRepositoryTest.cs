@@ -126,10 +126,12 @@ public class ReceptenRepositoryTest : IDisposable, IAsyncDisposable
     public void Update_ShouldUpdateValuesOfRecept()
     {
         // Arrange
-        using var arrangeContext = new ReceptenContext(_options);
-        arrangeContext.Recepten.AddRange(GetTestRecept());
-        arrangeContext.SaveChanges();
-        var testRecept = arrangeContext.Recepten.First();
+        var testRecept = GetTestRecept();
+        using (var arrangeContext = new ReceptenContext(_options))
+        {
+            arrangeContext.Recepten.AddRange(testRecept);
+            arrangeContext.SaveChanges();
+        }
 
         // Act
         using (var context = new ReceptenContext(_options))
@@ -142,6 +144,29 @@ public class ReceptenRepositoryTest : IDisposable, IAsyncDisposable
         // Assert
         using var assertContext = new ReceptenContext(_options);
         Assert.Equal("test de la recept 2", assertContext.Recepten.First().Naam);
+    }
+
+    [Fact]
+    public void GetReceptenByNaam_ShouldGetOneReceptWithSimilarNaam()
+    {
+        // Arrange
+        var testRecept = GetTestRecept();
+        using (var arrangeContext = new ReceptenContext(_options))
+        {
+            arrangeContext.Recepten.AddRange(testRecept);
+            arrangeContext.SaveChanges();
+        }
+
+        Recept result;
+        // Act
+        using (var context = new ReceptenContext(_options))
+        {
+            var repository = new ReceptenRepository(context);
+            result = repository.GetReceptenByNaam("test");
+        }
+        
+        // Assert
+        Assert.Equal(testRecept.ReceptNummer, result.ReceptNummer);
     }
 
     private Recept GetTestRecept()
