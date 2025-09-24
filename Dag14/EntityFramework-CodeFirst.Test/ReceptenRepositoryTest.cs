@@ -36,6 +36,18 @@ public class ReceptenRepositoryTest : IDisposable, IAsyncDisposable
         using var assertContext = new ReceptenContext(_options);
         Assert.True(assertContext.Recepten.Any(recept => recept.Naam == testRecept.Naam));
     }
+    
+    [Fact]
+    public void Insert_ShouldSetReceptNummerOnRecept()
+    {
+        var testRecept = GetTestRecept();
+        using var context = new ReceptenContext(_options);
+        var repository = new ReceptenRepository(context);
+        
+        repository.Insert(testRecept);
+
+        Assert.NotNull(testRecept.ReceptNummer);
+    }
 
     [Fact]
     public void GetAllRecepten_ShouldReturnAllRecepten()
@@ -87,6 +99,49 @@ public class ReceptenRepositoryTest : IDisposable, IAsyncDisposable
         
         Assert.Equal(2, recepten.Count);
         Assert.Equal(recepten.Last().Keuken, recepten.First().Keuken);
+    }
+
+    [Fact]
+    public void Update_ShouldUpdateReceptInDatabaseAndNotAddANewOne()
+    {
+        // Arrange
+        using var arrangeContext = new ReceptenContext(_options);
+        arrangeContext.Recepten.AddRange(GetTestRecept());
+        arrangeContext.SaveChanges();
+        var testRecept = arrangeContext.Recepten.First();
+        
+        // Act
+        using (var context = new ReceptenContext(_options))
+        {
+            var repository = new ReceptenRepository(context);
+            repository.Update(testRecept);
+        }
+        
+        // Assert
+        using var assertContext = new ReceptenContext(_options);
+        Assert.Single(assertContext.Recepten);
+    }
+
+    [Fact]
+    public void Update_ShouldUpdateValuesOfRecept()
+    {
+        // Arrange
+        using var arrangeContext = new ReceptenContext(_options);
+        arrangeContext.Recepten.AddRange(GetTestRecept());
+        arrangeContext.SaveChanges();
+        var testRecept = arrangeContext.Recepten.First();
+
+        // Act
+        using (var context = new ReceptenContext(_options))
+        {
+            var repository = new ReceptenRepository(context);
+            testRecept.Naam = "test de la recept 2";
+            repository.Update(testRecept);
+        }
+        
+        // Assert
+        using var assertContext = new ReceptenContext(_options);
+        Assert.Equal("test de la recept 2", assertContext.Recepten.First().Naam);
     }
 
     private Recept GetTestRecept()

@@ -15,7 +15,8 @@ public class ReceptenRepository(ReceptenContext receptenContext) : IReceptenRepo
 
     public void Insert(Recept recept)
     {
-        if (recept.Keuken != null){
+        if (recept.Keuken != null)
+        {
             var keuken = receptenContext.Keukens.FirstOrDefault(k => k.Naam == recept.Keuken.Naam);
             if (keuken != null) recept.Keuken = keuken;
         }
@@ -27,6 +28,29 @@ public class ReceptenRepository(ReceptenContext receptenContext) : IReceptenRepo
     public void Delete(Recept recept)
     {
         receptenContext.Recepten.Remove(recept);
+        receptenContext.SaveChanges();
+    }
+
+    public Recept GetReceptenByNaam(string deelVanNaam)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Recept> GetAllReceptenByKeuken(string keuken)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void Update(Recept recept)
+    {
+        var existingRecept = receptenContext.Recepten.Find(recept.ReceptNummer);
+        if (existingRecept == null)
+        {
+            Insert(recept);
+            return;
+        }
+        
+        receptenContext.Entry(existingRecept).CurrentValues.SetValues(recept);
         receptenContext.SaveChanges();
     }
 }
