@@ -1,0 +1,20 @@
+@page "/recepten"
+<h1>Mijn Recepten</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>Recept</th>
+        <th>Keuken</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var recept in Recepten)
+    {
+        <tr>
+            <td>@recept.Naam</td>
+            <td>@recept.Keuken?.Naam</td>
+        </tr>
+    }
+    </tbody>
+</table>
