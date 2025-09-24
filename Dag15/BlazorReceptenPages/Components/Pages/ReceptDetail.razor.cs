@@ -19,7 +19,7 @@ public partial class ReceptDetail(IReceptenAgent receptenAgent, NavigationManage
         Recept = receptenAgent.GetReceptById(Id);
         if (Title == null && Recept != null)
         {
-            navigation.NavigateTo($"/recept/{Id}/{Recept.Naam}");
+            navigation.NavigateTo($"/recept/{Id}/{Recept.Naam.Replace(' ', '-')}");
         }
     }
 

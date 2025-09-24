@@ -34,6 +34,6 @@ public class ReceptDetailTest : TestContext
         });
         
         var navMan = Services.GetRequiredService<FakeNavigationManager>();
-        Assert.Equal("/recept/1001/Spaghetti Bolognese", navMan.History.First().Uri);
+        Assert.Equal("/recept/1001/Spaghetti-Bolognese", navMan.History.First().Uri);
     }
 }
