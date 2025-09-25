@@ -27,4 +27,9 @@ public partial class ReceptDetail(IReceptenAgent receptenAgent, NavigationManage
     {
         navigation.NavigateTo("/recepten");
     }
+    
+    private void IngredientWasAdded()
+    {
+        StateHasChanged();
+    }
 }

@@ -7,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-builder.Services.AddScoped<IReceptenAgent, ReceptenAgentFake>();
+builder.Services.AddSingleton<IReceptenAgent, ReceptenAgentFake>();
 
 var app = builder.Build();
 

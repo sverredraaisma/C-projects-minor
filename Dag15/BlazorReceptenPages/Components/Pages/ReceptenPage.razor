@@ -1,4 +1,7 @@
 @page "/recepten"
+@rendermode InteractiveServer
+@using BlazorReceptenPages.Components.Forms
+@inject NavigationManager Navigation
 <h1>Mijn Recepten</h1>
 
 <table>
@@ -11,10 +14,13 @@
     <tbody>
     @foreach (var recept in Recepten)
     {
-        <tr>
+        <tr @onclick='() => Navigation.NavigateTo($"/recept/{recept.Id}/{recept.Naam}")'>
             <td>@recept.Naam</td>
             <td>@recept.Keuken?.Naam</td>
         </tr>
     }
     </tbody>
 </table>
+
+<h2>Recept toevoegen</h2>
+<ReceptForm OnAddedRecept="@OnAddedRecept"/>

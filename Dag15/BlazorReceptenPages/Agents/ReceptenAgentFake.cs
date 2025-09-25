@@ -64,4 +64,6 @@ public class ReceptenAgentFake : IReceptenAgent
     public IEnumerable<Recept> GetAllRecepten() => _recepten;
     
     public Recept? GetReceptById(long id) => _recepten.FirstOrDefault(r => r.Id == id);
+    
+    public void AddRecept(Recept recept) => _recepten.Add(recept);
 }

@@ -1,5 +1,6 @@
 @page "/recept/{Id:int}"
 @page "/recept/{Id:int}/{Title}"
+@using BlazorReceptenPages.Components.Forms
 @rendermode InteractiveServer
 <h1>Recept voor @Recept?.Naam</h1>
 <p>
@@ -15,5 +16,7 @@
             </li>
         }
     </ul>
+    <h2>Ingredient Toevoegen:</h2>
+    <IngredientForm OnAddedIngredient="@IngredientWasAdded" Recept="Recept"/>
     <button class="btn btn-primary" @onclick="ReturnToRecepten">Terug naar receptenpagina</button>
 </div>
