@@ -1,0 +1,26 @@
+@page "/recepten"
+@rendermode InteractiveServer
+@using Frontend.Components.Forms
+@inject NavigationManager Navigation
+<h1>Mijn Recepten</h1>
+
+<table>
+    <thead>
+    <tr>
+        <th>Recept</th>
+        <th>Keuken</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var recept in Recepten)
+    {
+        <tr @onclick='() => Navigation.NavigateTo($"/recept/{recept.Id}/{recept.Naam}")'>
+            <td>@recept.Naam</td>
+            <td>@recept.Keuken?.Naam</td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<h2>Recept toevoegen</h2>
+<ReceptForm OnAddedRecept="@OnAddedRecept"/>

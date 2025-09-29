@@ -1,0 +1,25 @@
+<EditForm Model="Ingredient" OnValidSubmit="Submit" FormName="AddIngredientForm">
+    <DataAnnotationsValidator/>
+    <div>
+        <ValidationMessage For="() => Ingredient!.Naam"/>
+        <label>
+            Naam:
+            <InputText @bind-Value="Ingredient!.Naam"/>
+        </label>
+    </div>
+    <div>
+        <ValidationMessage For="() => Ingredient!.Eenheid"/>
+        <label>
+            Eenheid:
+            <InputText @bind-Value="Ingredient!.Eenheid"/>
+        </label>
+    </div>
+    <div>
+        <ValidationMessage For="() => Ingredient!.Hoeveelheid"/>
+        <label>
+            Hoeveelheid:
+            <InputNumber @bind-Value="Ingredient!.Hoeveelheid"/>
+        </label>
+    </div>
+    <button type="submit">Submit</button>
+</EditForm>

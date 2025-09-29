@@ -1,0 +1,23 @@
+<EditForm Model="FormInput" OnValidSubmit="Submit" FormName="AddReceptForm">
+    <DataAnnotationsValidator/>
+    <div>
+        <ValidationMessage For="() => FormInput!.Naam"/>
+        <label>
+            Naam:
+            <InputText @bind-Value="FormInput!.Naam"/>
+        </label>
+    </div>
+    <div>
+        <ValidationMessage For="() => FormInput!.Keuken"/>
+        <label>
+            Keuken:
+            <InputSelect @bind-Value="FormInput!.Keuken">
+                <option value="">Selecteer een keuken</option>
+                <option value="Italiaans">Italiaans</option>
+                <option value="Frans">Frans</option>
+                <option value="Hollands">Hollands</option>
+            </InputSelect>
+        </label>
+    </div>
+    <button type="submit">Submit</button>
+</EditForm>
