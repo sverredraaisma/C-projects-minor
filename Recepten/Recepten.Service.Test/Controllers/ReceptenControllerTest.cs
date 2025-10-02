@@ -47,6 +47,8 @@ public class ReceptenControllerTest
     {
         var command = new AddNewReceptCommand("Pizza", "Keuken");
         
+        _receptenRepository.Setup(r => r.Update(It.IsAny<Recept>())).Callback<Recept>(r => r.ReceptNummer = 1);
+        
         var result = _receptenController.AddNewReceptCommand(command);
         
         Assert.IsType<OkObjectResult>(result);
@@ -57,6 +59,7 @@ public class ReceptenControllerTest
     {
         var command = new AddNewReceptCommand("Pizza", "Keuken");
         
+        _receptenRepository.Setup(r => r.Insert(It.IsAny<Recept>())).Callback<Recept>(r => r.ReceptNummer = 1);
         _receptenController.AddNewReceptCommand(command);
         
         _receptenRepository.Verify(x => x.Insert(
@@ -81,6 +84,7 @@ public class ReceptenControllerTest
     public void GetReceptById_ReturnsOkWithReceptIfReceptExists()
     {
         var recept = new Recept();
+        recept.Ingrediënten = new List<Ingrediënt>();
         _receptenRepository.Setup(x => x.GetReceptById(It.IsAny<long>())).Returns(recept);
         
         var result = _receptenController.GetReceptById(1);
