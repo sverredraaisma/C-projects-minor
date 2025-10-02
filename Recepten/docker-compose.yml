@@ -1,0 +1,40 @@
+services:
+  recepten-frontend:
+    image: recepten-frontend
+    container_name: recepten-frontend
+    environment:
+      ReceptenAgentUrl: "http://receptenservice:8080/Recepten/"
+    ports:
+      -  5000:8080
+    depends_on:
+      - receptenservice
+    networks:
+      - receptennet
+
+  receptenservice:
+    image: receptenservice
+    container_name: receptenservice
+    environment:
+      ReceptenDB: "Server=postgres101:5432;Database=ReceptenDB;User Id=postgres;Password=Geheim_101;"
+    ports:
+      -  5001:8080
+    depends_on:
+      - postgres101
+    networks:
+      - receptennet
+  
+  postgres101:
+    image: postgres:latest
+    container_name: postgres101
+    environment:
+      POSTGRES_PASSWORD: Geheim_101
+      POSTGRES_DB: ReceptenDB
+    ports:
+      -  5002:5432
+    networks:
+      - receptennet
+
+networks:
+  receptennet:
+    name: receptennet
+    driver: bridge

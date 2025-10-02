@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Recepten.Service", "Recepten.Service\Recepten.Service.csproj", "{736011DB-2F5C-4CE5-B50D-6B0CF99484C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Recepten.Service.Test", "Recepten.Service.Test\Recepten.Service.Test.csproj", "{193D7F95-9374-4FD8-B2B6-29A409B67FD7}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{736011DB-2F5C-4CE5-B50D-6B0CF99484C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{736011DB-2F5C-4CE5-B50D-6B0CF99484C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{736011DB-2F5C-4CE5-B50D-6B0CF99484C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{736011DB-2F5C-4CE5-B50D-6B0CF99484C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{193D7F95-9374-4FD8-B2B6-29A409B67FD7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{193D7F95-9374-4FD8-B2B6-29A409B67FD7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{193D7F95-9374-4FD8-B2B6-29A409B67FD7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{193D7F95-9374-4FD8-B2B6-29A409B67FD7}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
