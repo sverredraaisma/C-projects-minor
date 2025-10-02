@@ -4,15 +4,16 @@ trigger:
       - master
   paths:
     include:
-      - 'Recepten.Service/Backend.Service/*'
+      - 'Dag15/BlazorReceptenPages/*'
+      - 'Dag15/BlazorReceptenPages.Test/*'
 
 pool:
   vmImage: ubuntu-latest
 
 variables:
   buildConfig: Release
-  solutionPath: Recepten.Service
-  projectPath: $(solutionPath)/Recepten.Service
+  solutionPath: Dag15
+  projectPath: $(solutionPath)/BlazorReceptenPages
   dockerRegistryServiceConnection: minorRegistry25
 
 steps:
@@ -47,7 +48,7 @@ steps:
     displayName: '🚢 Docker build and push'
     inputs:
       containerRegistry: $(dockerRegistryServiceConnection)
-      repository: 'sd-recepten-service'
+      repository: 'sd-recepten-frontend'
       command: 'buildAndPush'
       Dockerfile: '$(projectPath)/Dockerfile'
       tags: '1'
