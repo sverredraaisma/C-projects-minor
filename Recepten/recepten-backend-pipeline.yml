@@ -5,6 +5,7 @@ trigger:
   paths:
     include:
       - 'Recepten/Recepten.Service/*'
+      - 'Recepten/Recepten.Service.Test/*'
 
 pool:
   vmImage: ubuntu-latest
