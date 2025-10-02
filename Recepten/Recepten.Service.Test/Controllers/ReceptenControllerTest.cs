@@ -22,12 +22,11 @@ public class ReceptenControllerTest
     [Fact]
     public void GetAllRecepten_ReturnsIEnumerableOfRepository()
     {
-        var expected = new List<Recept>();
-        _receptenRepository.Setup(x => x.GetAllRecepten()).Returns(expected);
+        _receptenRepository.Setup(x => x.GetAllRecepten()).Returns(new List<Recept>());
         
         var actual = _receptenController.GetAllRecepten();
         
-        Assert.Equal(expected, actual);
+        Assert.Empty(actual);
     }
 
     [Fact]
@@ -87,7 +86,9 @@ public class ReceptenControllerTest
         var result = _receptenController.GetReceptById(1);
         
         Assert.IsType<OkObjectResult>(result);
-        Assert.Equal(recept, ((OkObjectResult) result).Value);
+        var body = ((OkObjectResult) result).Value;
+        Assert.IsType<DTO.Recept>(body);
+        Assert.Equal(recept.Naam, ((DTO.Recept)body).Naam);
     }
 
     [Fact]
