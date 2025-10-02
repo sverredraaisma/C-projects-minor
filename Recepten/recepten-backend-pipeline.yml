@@ -4,7 +4,7 @@ trigger:
       - master
   paths:
     include:
-      - 'Recepten/Backend/*'
+      - 'Recepten/Recepten.Service/*'
 
 pool:
   vmImage: ubuntu-latest
@@ -12,7 +12,7 @@ pool:
 variables:
   buildConfig: Release
   solutionPath: Recepten
-  projectPath: $(solutionPath)/Backend
+  projectPath: $(solutionPath)/Recepten.Service
   dockerRegistryServiceConnection: minorRegistry25
 
 steps:
@@ -47,7 +47,7 @@ steps:
     displayName: '🚢 Docker build and push'
     inputs:
       containerRegistry: $(dockerRegistryServiceConnection)
-      repository: 'sd-receptenservice'
+      repository: 'sd-recepten-service'
       command: 'buildAndPush'
       Dockerfile: '$(projectPath)/Dockerfile'
       tags: '1'
