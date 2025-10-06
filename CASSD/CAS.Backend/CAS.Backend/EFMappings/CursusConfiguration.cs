@@ -12,6 +12,7 @@ public class CursusConfiguration : IEntityTypeConfiguration<Cursus>
         builder.Property(c => c.Titel).HasMaxLength(200);
         builder.Property(c => c.Duur).IsRequired();
         builder.Property(c => c.Code).HasMaxLength(10);
+        builder.HasIndex(c => c.Code).IsUnique();
         builder.HasMany(c => c.CursusInstanties).WithOne(c => c.Cursus);
     }
 }

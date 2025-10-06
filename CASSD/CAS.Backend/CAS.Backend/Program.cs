@@ -1,4 +1,5 @@
 using CAS.Backend.EFMappings;
+using CAS.Backend.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Polly;
 
@@ -15,6 +16,8 @@ var connectionString =
 builder.Services.AddDbContext<CasContext>(b =>
     b.UseNpgsql(connectionString)
 );
+
+builder.Services.AddScoped<ICursusRepository, CursusRepository>();
 
 var app = builder.Build();
 
