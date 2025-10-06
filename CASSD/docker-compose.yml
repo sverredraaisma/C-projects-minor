@@ -15,7 +15,7 @@ services:
     image: huminor25.azurecr.io/cas-sd-backend:latest
     container_name: cas-backend
     environment:
-      ReceptenDB: "Server=postgres101:5432;Database=CursusAdministratie;User Id=postgres;Password=Geheim_CAS_101;"
+      CursusAdministratieDB: "Server=postgres101:5432;Database=CursusAdministratie;User Id=postgres;Password=Geheim_CAS_101;"
     ports:
       -  5001:8080
     depends_on:
