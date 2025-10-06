@@ -18,4 +18,8 @@
         <Using Include="Xunit"/>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\CAS.Frontend\CAS.Frontend.csproj" />
+    </ItemGroup>
+
 </Project>
