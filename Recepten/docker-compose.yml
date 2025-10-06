@@ -1,6 +1,6 @@
 services:
   recepten-frontend:
-    image: recepten-frontend
+    image: huminor25.azurecr.io/sd-recepten-frontend:1
     container_name: recepten-frontend
     environment:
       ReceptenAgentUrl: "http://receptenservice:8080/Recepten/"
@@ -12,7 +12,7 @@ services:
       - receptennet
 
   receptenservice:
-    image: receptenservice
+    image: huminor25.azurecr.io/sd-recepten-service:1
     container_name: receptenservice
     environment:
       ReceptenDB: "Server=postgres101:5432;Database=ReceptenDB;User Id=postgres;Password=Geheim_101;"
