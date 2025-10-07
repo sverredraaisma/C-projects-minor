@@ -1,3 +1,4 @@
+using CAS.Frontend.Agents;
 using CAS.Frontend.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -5,6 +6,13 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+var cursusAgentUrl =
+    Environment.GetEnvironmentVariable("CursusAgentUrl") ??
+    builder.Configuration["CursusAgentUrl"];
+
+builder.Services.AddScoped<ICursusAgent, CursusAgent>();
+builder.Services.AddSingleton(new AgentUrl<CursusAgent>(cursusAgentUrl!));
 
 var app = builder.Build();
 

@@ -30,7 +30,7 @@ public class CursusController(
     [Consumes("multipart/form-data")]
     [ProducesResponseType<ImportResult>(StatusCodes.Status200OK, "application/json")]
     [ProducesResponseType<Error>(StatusCodes.Status400BadRequest, "application/json")]
-    public IActionResult ImportFile(ImportCursussenCommand command)
+    public IActionResult ImportFile([FromForm] ImportCursussenCommand command)
     {
         try
         {
