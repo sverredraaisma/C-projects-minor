@@ -1,3 +1,4 @@
+using CAS.Backend.Commands;
 using CAS.Backend.DTO;
 using CAS.Backend.Exceptions;
 using CAS.Backend.Repositories;
@@ -26,13 +27,15 @@ public class CursusController(
     }
 
     [HttpPost("ImportFile")]
+    [Consumes("multipart/form-data")]
     [ProducesResponseType<ImportResult>(StatusCodes.Status200OK, "application/json")]
     [ProducesResponseType<Error>(StatusCodes.Status400BadRequest, "application/json")]
     public IActionResult ImportFile(ImportCursussenCommand command)
     {
         try
         {
-            var result = importService.ImportFile(command.File, command.StartDate, command.EndDate);
+            using var stream = command.File.OpenReadStream();
+            var result = importService.ImportFile(stream, command.StartDate, command.EndDate);
             return Ok(result);
         }
         catch (ImportFailedException e)

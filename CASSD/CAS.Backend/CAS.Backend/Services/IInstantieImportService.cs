@@ -4,5 +4,5 @@ namespace CAS.Backend.Services;
 
 public interface IInstantieImportService
 {
-    ImportResult ImportFile(string file, DateOnly startDatum, DateOnly eindDatum);
+    ImportResult ImportFile(Stream file, DateOnly startDatum, DateOnly eindDatum);
 }

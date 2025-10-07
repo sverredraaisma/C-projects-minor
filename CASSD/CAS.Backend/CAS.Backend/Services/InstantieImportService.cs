@@ -17,45 +17,49 @@ public class InstantieImportService(ICursusRepository cursusRepository) : IInsta
     
     private const string StartdatumRegex = @"^Startdatum: (\d{1,2})/(\d{1,2})/(\d{4})$";
     
-    public ImportResult ImportFile(string file, DateOnly startDatum, DateOnly eindDatum)
+    public ImportResult ImportFile(Stream file, DateOnly startDatum, DateOnly eindDatum)
     {
-        var lines = file.Split("\n");
+        using var streamReader = new StreamReader(file);
         var instanties = new List<CursusInstantie>();
         var cursussenToAdd = new List<Cursus>();
         var createdInstanties = 0;
         var createdCursussen = 0;
         var duplicates = 0;
 
-        for (int i = 0; i < lines.Length; i += 5)
+        var i = 0;
+        while (streamReader.Peek() >= 0)
         {
-            var titelMatch = Regex.Match(lines[i].Trim(), TitelRegex);
-            if (!titelMatch.Success) throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 1}.");
+            i++;
+            var titelMatch = Regex.Match((streamReader.ReadLine() ?? "").Trim(), TitelRegex);
+            if (!titelMatch.Success) throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
 
             var titel = titelMatch.Groups[1].Value;
-            
-            if (lines.Length <= i + 1) throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 2}.");
-            var codeMatch = Regex.Match(lines[i + 1].Trim(), CursuscodeRegex);
-            if (!codeMatch.Success) throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 2}.");
+
+            i++;
+            var codeMatch = Regex.Match((streamReader.ReadLine() ?? "").Trim(), CursuscodeRegex);
+            if (!codeMatch.Success) throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
 
             var code = codeMatch.Groups[1].Value;
-            
+
             var existingCursus = cursussenToAdd.FirstOrDefault(c => c.Code == code) ?? cursusRepository.GetCursusByCode(code);
             if (existingCursus != null && titel != existingCursus.Titel) 
-                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 2}.");
+                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
             
-            if (lines.Length <= i + 2) throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 3}.");
-            var duurMatch = Regex.Match(lines[i + 2].Trim(), DuurRegex);
+            i++;
+            var duurMatch = Regex.Match((streamReader.ReadLine() ?? "").Trim(), DuurRegex);
             if (!duurMatch.Success)
-                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 3}.");
-            if(existingCursus != null && existingCursus.Duur != int.Parse(duurMatch.Groups[1].Value))
-                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 3}.");
-
+                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
+            
             var duur = int.Parse(duurMatch.Groups[1].Value);
             
-            if (lines.Length <= i + 3) throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 4}.");
-            var datumMatch = Regex.Match(lines[i + 3].Trim(), StartdatumRegex);
+            if(existingCursus != null && existingCursus.Duur != duur)
+                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
+
+
+            i++;
+            var datumMatch = Regex.Match((streamReader.ReadLine() ?? "").Trim(), StartdatumRegex);
             if (!datumMatch.Success)
-                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 4}.");
+                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
 
 
             var year = int.Parse(datumMatch.Groups[3].Value);
@@ -66,11 +70,12 @@ public class InstantieImportService(ICursusRepository cursusRepository) : IInsta
                 month > 12 || month < 1 || 
                 day < 1 || day > 31)
             {
-                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 4}.");
+                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
             }
-            
-            if (lines.Length > i + 4 && lines[i + 4].Trim() != string.Empty ) 
-                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i + 5}.");
+
+            i++;
+            if ((streamReader.ReadLine() ?? "").Trim() != string.Empty ) 
+                throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
             
             var datum = new DateOnly(year, month, day);
             if (datum.AddDays(duur) <= startDatum || datum > eindDatum) continue;

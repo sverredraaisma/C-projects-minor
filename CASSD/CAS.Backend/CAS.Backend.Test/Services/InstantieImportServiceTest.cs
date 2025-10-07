@@ -28,7 +28,7 @@ public class InstantieImportServiceTest
         var expectedResult = new ImportResult(1, 1, 0);
 
         //Act
-        var result = _importService.ImportFile(GetCorrectFileString(), DateOnly.MinValue, DateOnly.MaxValue);
+        var result = _importService.ImportFile(GetCorrectFileStream(), DateOnly.MinValue, DateOnly.MaxValue);
         
         //Assert
         Assert.Equivalent(expectedResult, result);
@@ -58,7 +58,7 @@ public class InstantieImportServiceTest
         var expectedResult = new ImportResult(0, 1, 0);
 
         //Act
-        var result = _importService.ImportFile(GetCorrectFileString(), DateOnly.MinValue, DateOnly.MaxValue);
+        var result = _importService.ImportFile(GetCorrectFileStream(), DateOnly.MinValue, DateOnly.MaxValue);
         
         //Assert
         Assert.Equivalent(expectedResult, result);
@@ -96,7 +96,7 @@ public class InstantieImportServiceTest
         var expectedResult = new ImportResult(0, 0, 1);
 
         //Act
-        var result = _importService.ImportFile(GetCorrectFileString(), DateOnly.MinValue, DateOnly.MaxValue);
+        var result = _importService.ImportFile(GetCorrectFileStream(), DateOnly.MinValue, DateOnly.MaxValue);
         
         //Assert
         Assert.Equivalent(expectedResult, result);
@@ -128,7 +128,7 @@ public class InstantieImportServiceTest
             .Returns(cursus);
 
         //Act
-        var act = () => _importService.ImportFile(GetCorrectFileString(), DateOnly.MinValue, DateOnly.MaxValue);
+        var act = () => _importService.ImportFile(GetCorrectFileStream(), DateOnly.MinValue, DateOnly.MaxValue);
 
         //Assert
         var exception = Assert.Throws<ImportFailedException>(act);
@@ -141,12 +141,13 @@ public class InstantieImportServiceTest
     {
         //Act
         var act = () => _importService.ImportFile(
+            new MemoryStream(
             """
             Titel: C# Programmeren
             Duur: 5 dagen
             Cursuscode: CNETIN
             Startdatum: 6/10/2025
-            """,
+            """.Select(c => (byte)c).ToArray()),
             DateOnly.MinValue, 
             DateOnly.MaxValue);
         
@@ -161,11 +162,11 @@ public class InstantieImportServiceTest
     {
         //Act
         var act = () => _importService.ImportFile(
-            """
-            Titel: C# Programmeren
-            Cursuscode: CNETIN
-            Startdatum: 6/10/2025
-            """,
+            new MemoryStream("""
+                             Titel: C# Programmeren
+                             Cursuscode: CNETIN
+                             Startdatum: 6/10/2025
+                             """.Select(c => (byte)c).ToArray()),
             DateOnly.MinValue, 
             DateOnly.MaxValue);
         
@@ -180,12 +181,12 @@ public class InstantieImportServiceTest
     {
         //Act
         var act = () => _importService.ImportFile(
-            """
-            Titel: C# Programmeren
-            Cursuscode: CNETIN
-            Duur: 5 dagen
-            Startdatum: 6-10-2025
-            """,
+            new MemoryStream("""
+                             Titel: C# Programmeren
+                             Cursuscode: CNETIN
+                             Duur: 5 dagen
+                             Startdatum: 6-10-2025
+                             """.Select(c => (byte)c).ToArray()),
             DateOnly.MinValue, 
             DateOnly.MaxValue);
         
@@ -200,12 +201,12 @@ public class InstantieImportServiceTest
     {
         //Act
         var act = () => _importService.ImportFile(
-            """
-            Titel: C# Programmeren
-            Cursuscode: CNETIN
-            Duur: 5
-            Startdatum: 6/10/2025
-            """,
+            new MemoryStream("""
+                             Titel: C# Programmeren
+                             Cursuscode: CNETIN
+                             Duur: 5
+                             Startdatum: 6/10/2025
+                             """.Select(c => (byte)c).ToArray()),
             DateOnly.MinValue, 
             DateOnly.MaxValue);
         
@@ -220,16 +221,16 @@ public class InstantieImportServiceTest
     {
         //Act
         var act = () => _importService.ImportFile(
-            """
-            Titel: C# Programmeren
-            Cursuscode: CNETIN
-            Duur: 5 dagen
-            Startdatum: 6/10/2025
-            Titel: Java Persistence API
-            Cursuscode: JPA
-            Duur: 2 dagen
-            Startdatum: 9/10/2025
-            """,
+            new MemoryStream("""
+                             Titel: C# Programmeren
+                             Cursuscode: CNETIN
+                             Duur: 5 dagen
+                             Startdatum: 6/10/2025
+                             Titel: Java Persistence API
+                             Cursuscode: JPA
+                             Duur: 2 dagen
+                             Startdatum: 9/10/2025
+                             """.Select(c => (byte)c).ToArray()),
             DateOnly.MinValue, 
             DateOnly.MaxValue);
         
@@ -249,50 +250,50 @@ public class InstantieImportServiceTest
         var expectedResult = new ImportResult(2, 3, 1);
 
         //Act
-        var result = _importService.ImportFile(GetGoedVoorbeeldString(), new DateOnly(2025, 10, 8), new DateOnly(2025, 10, 20));
+        var result = _importService.ImportFile(GetGoedVoorbeeldStream(), new DateOnly(2025, 10, 8), new DateOnly(2025, 10, 20));
         
         //Assert
         Assert.Equivalent(expectedResult, result);
         _repositoryMock.Verify(r => r.PlanCursus( It.IsAny<CursusInstantie>()), Times.Exactly(3));
     }
 
-    private static string GetCorrectFileString()
+    private static Stream GetCorrectFileStream()
     {
-        return """
-               Titel: C# Programmeren
-               Cursuscode: CNETIN
-               Duur: 5 dagen
-               Startdatum: 6/10/2025
-               """;
+        return new MemoryStream("""
+                                Titel: C# Programmeren
+                                Cursuscode: CNETIN
+                                Duur: 5 dagen
+                                Startdatum: 6/10/2025
+                                """.Select(c => (byte)c).ToArray());
     }
 
-    private static string GetGoedVoorbeeldString()
+    private static Stream GetGoedVoorbeeldStream()
     {
-        return """
-               Titel: C# Programmeren
-               Cursuscode: CNETIN
-               Duur: 5 dagen
-               Startdatum: 6/10/2025
+        return new MemoryStream("""
+                                Titel: C# Programmeren
+                                Cursuscode: CNETIN
+                                Duur: 5 dagen
+                                Startdatum: 6/10/2025
 
-               Titel: Java Persistence API
-               Cursuscode: JPA
-               Duur: 2 dagen
-               Startdatum: 14/10/2025
+                                Titel: Java Persistence API
+                                Cursuscode: JPA
+                                Duur: 2 dagen
+                                Startdatum: 14/10/2025
 
-               Titel: C# Programmeren
-               Cursuscode: CNETIN
-               Duur: 5 dagen
-               Startdatum: 13/10/2025
+                                Titel: C# Programmeren
+                                Cursuscode: CNETIN
+                                Duur: 5 dagen
+                                Startdatum: 13/10/2025
 
-               Titel: Java Persistence API
-               Cursuscode: JPA
-               Duur: 2 dagen
-               Startdatum: 6/10/2025
+                                Titel: Java Persistence API
+                                Cursuscode: JPA
+                                Duur: 2 dagen
+                                Startdatum: 6/10/2025
 
-               Titel: C# Programmeren
-               Cursuscode: CNETIN
-               Duur: 5 dagen
-               Startdatum: 6/10/2025
-               """;
+                                Titel: C# Programmeren
+                                Cursuscode: CNETIN
+                                Duur: 5 dagen
+                                Startdatum: 6/10/2025
+                                """.Select(c => (byte)c).ToArray());
     }
 }

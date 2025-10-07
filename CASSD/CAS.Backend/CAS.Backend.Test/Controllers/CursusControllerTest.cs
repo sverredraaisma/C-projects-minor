@@ -1,9 +1,11 @@
+using CAS.Backend.Commands;
 using CAS.Backend.Controllers;
 using CAS.Backend.DTO;
 using CAS.Backend.Exceptions;
 using CAS.Backend.Models;
 using CAS.Backend.Repositories;
 using CAS.Backend.Services;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 
@@ -63,11 +65,11 @@ public class CursusControllerTest
         //Arrange
         var importResult = new ImportResult(1, 2, 3);
         _importServiceMock
-            .Setup(i => i.ImportFile(It.IsAny<string>(), It.IsAny<DateOnly>(), It.IsAny<DateOnly>()))
+            .Setup(i => i.ImportFile(It.IsAny<Stream>(), It.IsAny<DateOnly>(), It.IsAny<DateOnly>()))
             .Returns(importResult);
         
         //Act
-        var result = _controller.ImportFile(new ImportCursussenCommand("", DateOnly.MinValue, DateOnly.MaxValue));
+        var result = _controller.ImportFile(new ImportCursussenCommand(new Mock<IFormFile>().Object, DateOnly.MinValue, DateOnly.MaxValue));
         
         //Assert
         Assert.IsType<OkObjectResult>(result);
@@ -79,11 +81,11 @@ public class CursusControllerTest
     {
         //Arrange
         _importServiceMock
-            .Setup(i => i.ImportFile(It.IsAny<string>(), It.IsAny<DateOnly>(), It.IsAny<DateOnly>()))
+            .Setup(i => i.ImportFile(It.IsAny<Stream>(), It.IsAny<DateOnly>(), It.IsAny<DateOnly>()))
             .Throws(new ImportFailedException("Import Failed Message"));
         
         //Act
-        var result = _controller.ImportFile(new ImportCursussenCommand("", DateOnly.MinValue, DateOnly.MaxValue));
+        var result = _controller.ImportFile(new ImportCursussenCommand(new Mock<IFormFile>().Object, DateOnly.MinValue, DateOnly.MaxValue));
         
         //Assert
         Assert.IsType<BadRequestObjectResult>(result);
