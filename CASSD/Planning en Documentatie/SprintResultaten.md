@@ -5,4 +5,6 @@
 - User stories zijn uitgewerkt.
 
 ## Sprint 1:
-- s
+- Cursusoverzicht tonen: Lijst tonen: Ingeplande cursusinstanties bekijken
+
+## Sprint 2:
