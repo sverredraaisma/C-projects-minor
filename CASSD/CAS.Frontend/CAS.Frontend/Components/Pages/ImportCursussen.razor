@@ -1,0 +1,36 @@
+@page "/ImportCursussen"
+@rendermode InteractiveServer
+<h3>ImportCursussen</h3>
+
+<EditForm Model="FormInput" OnValidSubmit="Submit" FormName="ImportForm">
+    <DataAnnotationsValidator/>
+    <div class="cursusbestand-input">
+        <ValidationMessage For="() => FormInput!.File"/>
+        <label>
+            Bestand:
+            <InputFile OnChange="LoadFile"/>
+        </label>
+    </div>
+    <div class="startdatum-input">
+        <label>
+            Startdatum:
+            <InputDate @bind-Value="FormInput!.StartDate"/>
+        </label>
+    </div>
+    <div class="einddatum-input">
+        <label>
+            Einddatum:
+            <InputDate @bind-Value="FormInput!.EndDate"/>
+        </label>
+    </div>
+    <button type="submit">Invoeren</button>
+    @if (!ResultSuccess && ResultMessage != null)
+    {   
+        <p class="result-message" style="color: red;">@ResultMessage</p>   
+    }
+    
+    @if (ResultSuccess && ResultMessage != null)
+    {
+        <p class="result-message" style="color: green;">@ResultMessage</p>   
+    }
+</EditForm>
