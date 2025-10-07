@@ -1,5 +1,6 @@
 using CAS.Backend.EFMappings;
 using CAS.Backend.Repositories;
+using CAS.Backend.Services;
 using Microsoft.EntityFrameworkCore;
 using Polly;
 
@@ -18,6 +19,7 @@ builder.Services.AddDbContext<CasContext>(b =>
 );
 
 builder.Services.AddScoped<ICursusRepository, CursusRepository>();
+builder.Services.AddScoped<IInstantieImportService, InstantieImportService>();
 
 var app = builder.Build();
 
