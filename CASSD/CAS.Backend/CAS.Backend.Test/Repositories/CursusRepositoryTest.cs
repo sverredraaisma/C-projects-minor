@@ -51,6 +51,29 @@ public class CursusRepositoryTest : IDisposable, IAsyncDisposable
     }
 
     [Fact]
+    public void GetPlannedCursussenQuery_ShouldReturnCursusInstantiesInDatabaseWithinQuery()
+    {
+        //Arrange
+        using (var arrangeContext = new CasContext(_options))
+        {
+            arrangeContext.CursusInstanties.AddRange(GetTestCursusInstantie());
+            arrangeContext.SaveChanges();
+        }
+        
+        using var context = new CasContext(_options);
+        var repository = new CursusRepository(context);
+        
+        //Act
+        var cursusInstanties = repository.GetPlannedCursussenQuery();
+        
+        //Assert
+        Assert.IsAssignableFrom<IQueryable<CursusInstantie>>(cursusInstanties);
+        Assert.Single(cursusInstanties);
+        Assert.Equivalent(new DateOnly(2024, 10, 6), cursusInstanties.First().Datum);
+        Assert.Equal("CNETIN", cursusInstanties.First().Cursus.Code);
+    }
+
+    [Fact]
     public void GetCursusByCode_ReturnsNullIfCursusOfSameCodeDoesNotExist()
     {
         //Arrange

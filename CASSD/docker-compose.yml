@@ -15,17 +15,17 @@ services:
     image: huminor25.azurecr.io/cas-sd-backend:latest
     container_name: cas-backend
     environment:
-      CursusAdministratieDB: "Server=postgres101:5432;Database=CursusAdministratie;User Id=postgres;Password=Geheim_CAS_101;"
+      CursusAdministratieDB: "Server=postgres-cas-101:5432;Database=CursusAdministratie;User Id=postgres;Password=Geheim_CAS_101;"
     ports:
       -  5001:8080
     depends_on:
-      - postgres101
+      - postgres-cas-101
     networks:
       - cas-net
   
-  postgres101:
+  postgres-cas-101:
     image: postgres:latest
-    container_name: postgres101
+    container_name: postgres-cas-101
     environment:
       POSTGRES_PASSWORD: Geheim_CAS_101
       POSTGRES_DB: CursusAdministratie

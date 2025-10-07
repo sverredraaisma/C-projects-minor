@@ -12,6 +12,11 @@ public class CursusRepository(CasContext casContext) : ICursusRepository
         return casContext.CursusInstanties.Include(ci => ci.Cursus).ToList();
     }
 
+    public IQueryable<CursusInstantie> GetPlannedCursussenQuery()
+    {
+        return casContext.CursusInstanties.Include(ci => ci.Cursus);
+    }
+
     public void PlanCursus(CursusInstantie cursusInstantie)
     {
         var existingCursus = GetCursusByCode(cursusInstantie.Cursus.Code);
