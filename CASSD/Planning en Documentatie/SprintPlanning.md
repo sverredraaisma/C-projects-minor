@@ -23,6 +23,7 @@ Nieuwe user stories:
 - Cursussen invoeren: resultaat melden: Melden hoeveel duplicaten er zijn tegengekomen
 - Cursussen invoeren: resultaat melden: Foutmelding bekijken
 - Cursusoverzicht tonen: Lijst tonen: Gesorteerde lijst bekijken
+- Cursusoverzicht tonen: Lijst tonen: Huidige week tonen
 
 Overig:
 - Opmaak van cursusoverzicht verbeteren
