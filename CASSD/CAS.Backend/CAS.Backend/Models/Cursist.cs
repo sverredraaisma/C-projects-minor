@@ -2,7 +2,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace CAS.Backend.Models;
 
-public abstract class Cursist
+public class Cursist
 {
     public Guid Id { get; set; }
     
