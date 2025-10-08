@@ -1,12 +1,10 @@
 trigger:
   branches:
     include:
-      - master
       - main
   paths:
     include:
-      - 'CASSD/CAS.Frontend/CAS.Frontend/*'
-      - 'CASSD/CAS.Frontend/CAS.Frontend.Test/*'
+      - CASSD/CAS.Frontend/CAS.Frontend/*
 
 pool:
   vmImage: ubuntu-latest

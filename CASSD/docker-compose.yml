@@ -3,7 +3,7 @@ services:
     image: huminor25.azurecr.io/cas-sd-frontend:latest
     container_name: cas-frontend
     environment:
-      CursusAgentUrl: "http://cas-backend:8080/"
+      CursusAgentUrl: "http://cas-backend:8080/Cursus/"
     ports:
       -  5000:8080
     depends_on:
