@@ -5,16 +5,16 @@ trigger:
       - main
   paths:
     include:
-      - 'CAS.Backend/CAS.Backend/*'
-      - 'CAS.Backend/CAS.Backend.Test/*'
+      - 'CASSD/CAS.Backend/CAS.Backend/*'
+      - 'CASSD/CAS.Backend/CAS.Backend.Test/*'
 
 pool:
   vmImage: ubuntu-latest
 
 variables:
   buildConfig: Release
-  solutionPath: 'CAS.Backend'
-  projectPath: '$(solutionPath)/CAS.Backend'
+  solutionPath: CASSD/CAS.Backend
+  projectPath: $(solutionPath)/CAS.Backend
   dockerRegistryServiceConnection: minorRegistry25
 
 steps:

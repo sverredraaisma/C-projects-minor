@@ -5,16 +5,16 @@ trigger:
       - main
   paths:
     include:
-      - 'CAS.Frontend/CAS.Frontend/*'
-      - 'CAS.Frontend/CAS.Frontend.Test/*'
+      - 'CASSD/CAS.Frontend/CAS.Frontend/*'
+      - 'CASSD/CAS.Frontend/CAS.Frontend.Test/*'
 
 pool:
   vmImage: ubuntu-latest
 
 variables:
   buildConfig: Release
-  solutionPath: 'CAS.Frontend'
-  projectPath: '$(solutionPath)/CAS.Frontend'
+  solutionPath: CASSD/CAS.Frontend
+  projectPath: $(solutionPath)/CAS.Frontend
   dockerRegistryServiceConnection: minorRegistry25
 
 steps:
