@@ -26,6 +26,22 @@ public class CursusController(
         }).ToList();
     }
 
+    [HttpPost("GetCursusInstantiesWithinDateRange")]
+    public IEnumerable<CursusInstantieDTO> GetCursusInstantiesWithinDateRange([FromBody] GetCursusInstantiesWithinDateRangeCommand command)
+    {
+        return cursusRepository.GetPlannedCursussenQuery()
+            .Where(ci => ci.Datum.AddDays(ci.Cursus.Duur - 1) >= command.StartDate && ci.Datum <= command.EndDate)
+            .OrderBy(ci => ci.Datum)
+            .Select(ci => new CursusInstantieDTO 
+                {
+                    Code = ci.Cursus.Code,
+                    Datum = ci.Datum,
+                    Duur = ci.Cursus.Duur,
+                    Titel = ci.Cursus.Titel
+                })
+            .ToList();
+    }
+
     [HttpPost("ImportFile")]
     [Consumes("multipart/form-data")]
     [ProducesResponseType<ImportResult>(StatusCodes.Status200OK, "application/json")]

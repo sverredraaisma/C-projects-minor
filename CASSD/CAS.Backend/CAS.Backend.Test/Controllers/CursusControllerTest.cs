@@ -93,4 +93,149 @@ public class CursusControllerTest
         Assert.IsType<Error>(error);
         Assert.Equal("Import Failed Message", ((Error)error).ErrorMessage);
     }
+
+    [Fact]
+    public void GetCursusInstantiesWithinDateRange_ReturnsEmptyListIfNoDatesWithinRange()
+    {
+        //Arrange
+        _repositoryMock.Setup(r => r.GetPlannedCursussenQuery())
+            .Returns(
+                new List<CursusInstantie>
+                {
+                    new()
+                    {
+                        Cursus = new Cursus
+                        {
+                            Code = "CNETIN",
+                            Titel = "C# Programmeren",
+                            Duur = 2
+                        },
+                        Datum = new DateOnly(2025, 10, 6)
+                    }
+                }.AsQueryable()
+            );
+        
+        //Act
+        var result = _controller.GetCursusInstantiesWithinDateRange(
+            new GetCursusInstantiesWithinDateRangeCommand(
+                new DateOnly(2025, 10, 8), new DateOnly(2025, 10, 9)));
+        
+        //Assert
+        Assert.Empty(result);
+    }
+
+    [Fact]
+    public void GetCursusInstantiesWithinDateRange_ReturnsObjectsAsDTO()
+    {
+        //Arrange
+        _repositoryMock.Setup(r => r.GetPlannedCursussenQuery())
+            .Returns(
+                new List<CursusInstantie>
+                {
+                    new()
+                    {
+                        Cursus = new Cursus
+                        {
+                            Code = "CNETIN",
+                            Titel = "C# Programmeren",
+                            Duur = 2
+                        },
+                        Datum = new DateOnly(2025, 10, 6)
+                    }
+                }.AsQueryable()
+            );
+        
+        //Act
+        var result = _controller.GetCursusInstantiesWithinDateRange(
+            new GetCursusInstantiesWithinDateRangeCommand(
+                new DateOnly(2025, 10, 5), new DateOnly(2025, 10, 9))).ToList();
+        
+        //Assert
+        Assert.Single(result);
+        Assert.Equal("CNETIN", result.First().Code);
+        Assert.Equal("C# Programmeren", result.First().Titel);
+        Assert.Equal(2, result.First().Duur);
+        Assert.Equal(new DateOnly(2025, 10, 6), result.First().Datum);
+    }
+
+    [Fact]
+    public void GetCursusInstantiesWithinDateRange_ReturnsOnlyDatesWithinDateRange()
+    {
+        //Arrange
+        var cursus = new Cursus
+        {
+            Code = "CNETIN",
+            Titel = "C# Programmeren",
+            Duur = 2
+        };
+        
+        _repositoryMock.Setup(r => r.GetPlannedCursussenQuery())
+            .Returns(
+                new List<CursusInstantie>
+                {
+                    new()
+                    {
+                        Cursus = cursus,
+                        Datum = new DateOnly(2025, 10, 6)
+                    },
+                    new()
+                    {
+                        Cursus = cursus,
+                        Datum = new DateOnly(2025, 10, 8)
+                    },
+                    new()
+                    {
+                        Cursus = cursus,
+                        Datum = new DateOnly(2025, 10, 10)
+                    }
+                }.AsQueryable()
+            );
+        
+        //Act
+        var result = _controller.GetCursusInstantiesWithinDateRange(
+            new GetCursusInstantiesWithinDateRangeCommand(
+                new DateOnly(2025, 10, 8), new DateOnly(2025, 10, 9)));
+        
+        //Assert
+        Assert.Single(result);
+        Assert.Equal(new DateOnly(2025, 10, 8), result.First().Datum);
+    }
+    
+    [Fact]
+    public void GetCursusInstantiesWithinDateRange_ReturnsDatesWithinRangeSortedByDate()
+    {
+        //Arrange
+        var cursus = new Cursus
+        {
+            Code = "CNETIN",
+            Titel = "C# Programmeren",
+            Duur = 2
+        };
+
+        _repositoryMock.Setup(r => r.GetPlannedCursussenQuery())
+            .Returns(
+                new List<CursusInstantie>
+                {
+                    new()
+                    {
+                        Cursus = cursus,
+                        Datum = new DateOnly(2025, 10, 8)
+                    },
+                    new()
+                    {
+                        Cursus = cursus,
+                        Datum = new DateOnly(2025, 10, 6)
+                    }
+                }.AsQueryable());
+        
+        //Act
+        var result = _controller.GetCursusInstantiesWithinDateRange(
+            new GetCursusInstantiesWithinDateRangeCommand(
+                new DateOnly(2025, 10, 7), new DateOnly(2025, 10, 9)));
+        
+        //Assert
+        Assert.Equal(2, result.Count());
+        Assert.Equal(new DateOnly(2025, 10, 6), result.First().Datum);
+        Assert.Equal(new DateOnly(2025, 10, 8), result.Last().Datum);
+    }
 }
