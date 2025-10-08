@@ -2,6 +2,7 @@ trigger:
   branches:
     include:
       - master
+      - main
   paths:
     include:
       - 'CAS.Frontend/CAS.Frontend/*'
@@ -12,8 +13,8 @@ pool:
 
 variables:
   buildConfig: Release
-  solutionPath: CAS.Frontend
-  projectPath: $(solutionPath)/CAS.Frontend
+  solutionPath: 'CAS.Frontend'
+  projectPath: '$(solutionPath)/CAS.Frontend'
   dockerRegistryServiceConnection: minorRegistry25
 
 steps:
