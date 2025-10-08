@@ -1,3 +1,4 @@
+using System.Globalization;
 using CAS.Frontend.Agents.Commands;
 using CAS.Frontend.Exceptions;
 using CAS.Frontend.Models;
@@ -16,6 +17,28 @@ public class CursusAgent(AgentUrl<CursusAgent> agentUrl) : ICursusAgent
             .AppendPathSegment("GetCursusInstanties")
             .GetJsonAsync<IEnumerable<CursusInstantie>>()
             .Result;
+    }
+    
+    public async Task<IEnumerable<CursusInstantie>> GetCursusInstantiesWithinWeek(int year, int weekNumber)
+    {
+        var startDateTime = ISOWeek.ToDateTime(
+            year, 
+            weekNumber, 
+            DayOfWeek.Monday);
+        
+        var startDate = new DateOnly(
+            startDateTime.Year, 
+            startDateTime.Month, 
+            startDateTime.Day);
+        
+        var endDate = startDate.AddDays(6);
+        
+        var response = await _baseUrl
+            .AppendPathSegment("GetCursusInstantiesWithinDateRange")
+            .PostJsonAsync(new { StartDate = startDate, EndDate = endDate });
+        
+        return await response
+            .GetJsonAsync<IEnumerable<CursusInstantie>>();
     }
 
     public async Task<ImportResult> ImportCursussen(ImportCursussenCommand command)

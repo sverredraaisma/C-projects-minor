@@ -129,4 +129,51 @@ public class CursusAgentTest : IDisposable
         var result = exception.Error;
         Assert.Equivalent(responseObject, result);
     }
+
+    [Fact]
+    public async Task GetCursusInstantiesWithinWeek_FetchesCorrectEndpointWithCommand()
+    {// Arrange
+        var agentUrl = new AgentUrl<CursusAgent>("https://test.com/api");
+        var agent = new CursusAgent(agentUrl);
+        
+        _httpTest
+            .RespondWithJson(new List<CursusInstantie>());
+
+        // Act
+        await agent.GetCursusInstantiesWithinWeek(2025, 41);
+
+        // Assert
+        _httpTest
+            .ShouldHaveCalled("https://test.com/api/GetCursusInstantiesWithinDateRange")
+            .WithVerb(HttpMethod.Post)
+            .WithRequestJson(new { StartDate = new DateOnly(2025, 10, 6), EndDate = new DateOnly(2025, 10, 12) });
+    }
+    
+    
+    [Fact]
+    public async Task GetCursusInstantiesWithinWeek_ReturnsExpectedData()
+    {// Arrange
+        var agentUrl = new AgentUrl<CursusAgent>("https://test.com/api");
+        var agent = new CursusAgent(agentUrl);
+        var responseObject = new List<CursusInstantie>
+        {
+            new()
+            {
+                Code = "CNETIN",
+                Titel = "C# Programmeren",
+                Duur = 5,
+                Datum = new DateOnly(2025, 10, 6)
+            }
+        };
+        
+        
+        _httpTest
+            .RespondWithJson(responseObject);
+
+        // Act
+        var result = await agent.GetCursusInstantiesWithinWeek(2025, 41);
+
+        // Assert
+        Assert.Equivalent(responseObject, result);
+    }
 }
