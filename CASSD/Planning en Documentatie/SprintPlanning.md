@@ -12,7 +12,7 @@ User stories:
 - Cursussen invoeren: importeren: cursusplanning importeren
 - Cursussen invoeren: resultaat melden: Resultaat Bekijken
 
-## Sprint 2 (07/10/2025 11:30 - 13/10/2025 11:30):
+## Sprint 2 (07/10/2025 11:30 - 08/10/2025 11:30):
 User stories over genomen van Sprint 1:
 - Cursussen invoeren: importeren: cursusplanning importeren
 - Cursussen invoeren: resultaat melden: Resultaat Bekijken
@@ -27,3 +27,10 @@ Nieuwe user stories:
 
 Overig:
 - Opmaak van cursusoverzicht verbeteren
+
+## Sprint 3 (08/10/2025 11:30 - 09/10/2025 11:30):
+Nieuwe user stories:
+- Cursusoverzicht tonen: Weeknummer kiezen: Weeknummer (en jaar) kiezen
+- Cursusoverzicht tonen: Lijst tonen: lijst in gekozen week tonen
+- Cursusoverzicht tonen: Weeknummer kiezen: weekoverzicht in favorieten
+- Cursusoverzicht tonen: Weeknummer kiezen: Navigeren naar volgende en vorige week
