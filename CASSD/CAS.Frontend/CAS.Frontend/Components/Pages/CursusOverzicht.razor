@@ -1,0 +1,28 @@
+@page "/"
+@page "/CursusOverzicht/{Jaar:int}/{Week:int}"
+@rendermode InteractiveServer
+
+<PageTitle>Cursusoverzicht</PageTitle>
+
+<h3>Cursusoverzicht @Jaar Week @Week</h3>
+
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Start</th>
+        <th>Duur</th>
+        <th>Titel</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var cursus in _cursusInstanties)
+    {
+        <tr>
+            <td class="cursus-datum">@cursus.Datum.Day/@cursus.Datum.Month/@cursus.Datum.Year</td>
+            <td class="cursus-duur">@cursus.Duur</td>
+            <td class="cursus-titel">@cursus.Titel</td>
+        </tr>
+    }
+    </tbody>
+</table>

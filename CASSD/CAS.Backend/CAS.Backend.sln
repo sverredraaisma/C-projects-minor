@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CAS.Backend", "CAS.Backend\CAS.Backend.csproj", "{E299A032-5C54-460A-B1D7-4C3C240F492E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CAS.Backend.Test", "CAS.Backend.Test\CAS.Backend.Test.csproj", "{001C84D7-A5B1-48E1-B891-C9A2634E0BAC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E299A032-5C54-460A-B1D7-4C3C240F492E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E299A032-5C54-460A-B1D7-4C3C240F492E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E299A032-5C54-460A-B1D7-4C3C240F492E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E299A032-5C54-460A-B1D7-4C3C240F492E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{001C84D7-A5B1-48E1-B891-C9A2634E0BAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{001C84D7-A5B1-48E1-B891-C9A2634E0BAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{001C84D7-A5B1-48E1-B891-C9A2634E0BAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{001C84D7-A5B1-48E1-B891-C9A2634E0BAC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

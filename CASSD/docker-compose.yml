@@ -1,0 +1,40 @@
+services:
+  cas-frontend:
+    image: huminor25.azurecr.io/cas-sd-frontend:latest
+    container_name: cas-frontend
+    environment:
+      CursusAgentUrl: "http://cas-backend:8080/"
+    ports:
+      -  5000:8080
+    depends_on:
+      - cas-backend
+    networks:
+      - cas-net
+
+  cas-backend:
+    image: huminor25.azurecr.io/cas-sd-backend:latest
+    container_name: cas-backend
+    environment:
+      CursusAdministratieDB: "Server=postgres-cas-101:5432;Database=CursusAdministratie;User Id=postgres;Password=Geheim_CAS_101;"
+    ports:
+      -  5001:8080
+    depends_on:
+      - postgres-cas-101
+    networks:
+      - cas-net
+  
+  postgres-cas-101:
+    image: postgres:latest
+    container_name: postgres-cas-101
+    environment:
+      POSTGRES_PASSWORD: Geheim_CAS_101
+      POSTGRES_DB: CursusAdministratie
+    ports:
+      -  5002:5432
+    networks:
+      - cas-net
+
+networks:
+  cas-net:
+    name: cas-net
+    driver: bridge
