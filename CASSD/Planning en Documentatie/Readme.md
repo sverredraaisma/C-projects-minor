@@ -1,14 +1,20 @@
 # Opstarten
 Om de applicatie te starten kan de volgende shell command uitgevoerd worden:
+> Vanuit dit bestand (uitvoerbaar in jetbrains IDE's):
 > ```shell
 > docker-compose -f ../docker-compose.yml up
+> ```
+> 
+> Of vanuit de folder "CASSD" met het docker-compose.yml bestand:
+> ```shell
+> docker-compose up
 > ```
 
 Het url waar de website op beschikbaar wordt gemaakt na deze docker compose up is:
 > [http://localhost:5000/](http://localhost:5000/)
 
 # Documentatie
-De volgende documenten zijn beschikbaar:
+Daarnaast zijn de volgende documenten ook nog beschikbaar:
 - [Sprint Planning](SprintPlanning.md)
   - Bevat de planning en backlog van elke sprint
 - [Sprint Resultaten](SprintResultaten.md)
