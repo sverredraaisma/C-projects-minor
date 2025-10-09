@@ -13,9 +13,9 @@ namespace CAS.Backend.Test.Controllers;
 
 public class CursusControllerTest
 {
-    private Mock<ICursusRepository> _repositoryMock;
-    private Mock<IInstantieImportService> _importServiceMock;
-    private CursusController _controller;
+    private readonly Mock<ICursusRepository> _repositoryMock;
+    private readonly Mock<IInstantieImportService> _importServiceMock;
+    private readonly CursusController _controller;
 
     public CursusControllerTest()
     {
@@ -49,7 +49,7 @@ public class CursusControllerTest
         
         //Assert
         Assert.Equivalent(
-            new CursusInstantieDTO
+            new CursusInstantieDto
             {
                 Code = "CNETIN",
                 Titel = "C# Programmeren",
@@ -194,7 +194,7 @@ public class CursusControllerTest
         //Act
         var result = _controller.GetCursusInstantiesWithinDateRange(
             new GetCursusInstantiesWithinDateRangeCommand(
-                new DateOnly(2025, 10, 8), new DateOnly(2025, 10, 9)));
+                new DateOnly(2025, 10, 8), new DateOnly(2025, 10, 9))).ToList();
         
         //Assert
         Assert.Single(result);
@@ -231,7 +231,7 @@ public class CursusControllerTest
         //Act
         var result = _controller.GetCursusInstantiesWithinDateRange(
             new GetCursusInstantiesWithinDateRangeCommand(
-                new DateOnly(2025, 10, 7), new DateOnly(2025, 10, 9)));
+                new DateOnly(2025, 10, 7), new DateOnly(2025, 10, 9))).ToList();
         
         //Assert
         Assert.Equal(2, result.Count());

@@ -1,4 +1,3 @@
-using CAS.Backend.DTO;
 using CAS.Backend.Models;
 
 namespace CAS.Backend.Repositories;

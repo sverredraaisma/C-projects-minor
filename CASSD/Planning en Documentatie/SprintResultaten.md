@@ -1,4 +1,6 @@
 # Sprint Resultaten
+In dit bestand is bijgehouden wat daadwerkelijk is gemaakt in elke sprint.
+De user stories die hier zijn bijgehouden komen overeen met de user stories van de meegeleverde user story map.
 
 ## Sprint 0:
 - Projecten zijn opgezet en aanwezig in de Azure DevOps omgeving.
@@ -30,3 +32,12 @@ Nieuwe user stories:
 - Cursusoverzicht tonen: Weeknummer kiezen: weekoverzicht in favorieten
 - Cursusoverzicht tonen: Weeknummer kiezen: Navigeren naar volgende en vorige week
 
+## Sprint 4:
+Nieuwe user stories:
+- Cursussen invoeren: filter aangeven: begin- en einddatum opgeven
+- Cursussen invoeren: importeren: alleen cursusinstanties binnen periode importeren
+- Cursussen invoeren: importeren: geen cursusplannnig "met verkeerde data" importeren
+- Cursussen invoeren: resultaat melden: Foutmelding bekijken (deel 2)
+
+Overig:
+- Documentatie aanvullen voor zover mogelijk.

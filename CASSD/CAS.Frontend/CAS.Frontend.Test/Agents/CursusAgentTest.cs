@@ -132,7 +132,8 @@ public class CursusAgentTest : IDisposable
 
     [Fact]
     public async Task GetCursusInstantiesWithinWeek_FetchesCorrectEndpointWithCommand()
-    {// Arrange
+    {
+        // Arrange
         var agentUrl = new AgentUrl<CursusAgent>("https://test.com/api");
         var agent = new CursusAgent(agentUrl);
         
@@ -152,7 +153,8 @@ public class CursusAgentTest : IDisposable
     
     [Fact]
     public async Task GetCursusInstantiesWithinWeek_ReturnsExpectedData()
-    {// Arrange
+    {
+        // Arrange
         var agentUrl = new AgentUrl<CursusAgent>("https://test.com/api");
         var agent = new CursusAgent(agentUrl);
         var responseObject = new List<CursusInstantie>

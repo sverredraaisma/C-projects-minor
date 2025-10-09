@@ -3,7 +3,6 @@ using CAS.Backend.DTO;
 using CAS.Backend.Exceptions;
 using CAS.Backend.Models;
 using CAS.Backend.Repositories;
-using Microsoft.AspNetCore.Components.Web;
 
 namespace CAS.Backend.Services;
 
@@ -66,8 +65,8 @@ public class InstantieImportService(ICursusRepository cursusRepository) : IInsta
             var month = int.Parse(datumMatch.Groups[2].Value);
             var day = int.Parse(datumMatch.Groups[1].Value);
 
-            if (year > 9999 || year < 1 || 
-                month > 12 || month < 1 || 
+            if (year < 1 || year > 9999 || 
+                month < 1 || month > 12 || 
                 day < 1 || day > 31)
             {
                 throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
@@ -78,7 +77,10 @@ public class InstantieImportService(ICursusRepository cursusRepository) : IInsta
                 throw new ImportFailedException($"Bestand is niet in correct formaat op regel {i}.");
             
             var datum = new DateOnly(year, month, day);
-            if (datum.AddDays(duur) <= startDatum || datum > eindDatum) continue;
+            if (datum.AddDays(duur) <= startDatum || datum > eindDatum)
+            {
+                continue;
+            }
 
             if (existingCursus != null && existingCursus.CursusInstanties.Any(ci => ci.Datum.Equals(datum)))
             {

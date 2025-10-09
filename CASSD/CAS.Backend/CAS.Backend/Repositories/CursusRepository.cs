@@ -1,4 +1,3 @@
-using CAS.Backend.DTO;
 using CAS.Backend.EFMappings;
 using CAS.Backend.Models;
 using Microsoft.EntityFrameworkCore;

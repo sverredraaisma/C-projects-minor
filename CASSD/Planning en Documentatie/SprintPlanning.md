@@ -1,6 +1,9 @@
 # Sprint Planning
 
-Een sprint duurt 1 dag, met uitzondering van sprint 0.
+In dit document wordt de planning van de sprints beschreven. 
+Dit bevat dus eigenlijk de sprint backlog voor elke sprint.
+De user stories die hier zijn bijgehouden komen overeen met de user stories van de meegeleverde user story map.
+Een sprint duurt 1 dag, met uitzondering van sprint 0 en sprint 4.
 
 ## Sprint 0 (06/10/2025 13:10 - 15:00):
 - Opzet van algemene projecten en document structuur.
@@ -34,3 +37,13 @@ Nieuwe user stories:
 - Cursusoverzicht tonen: Lijst tonen: lijst in gekozen week tonen
 - Cursusoverzicht tonen: Weeknummer kiezen: weekoverzicht in favorieten
 - Cursusoverzicht tonen: Weeknummer kiezen: Navigeren naar volgende en vorige week
+
+## Sprint 4 (09/10/2025 11:30 - 15:00):
+Nieuwe user stories:
+- Cursussen invoeren: filter aangeven: begin- en einddatum opgeven
+- Cursussen invoeren: importeren: alleen cursusinstanties binnen periode importeren
+- Cursussen invoeren: importeren: geen cursusplannnig "met verkeerde data" importeren
+- Cursussen invoeren: resultaat melden: Foutmelding bekijken (deel 2)
+
+Overig:
+- Documentatie aanvullen voor zover mogelijk.
