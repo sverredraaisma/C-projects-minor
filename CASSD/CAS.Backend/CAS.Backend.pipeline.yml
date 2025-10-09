@@ -4,7 +4,7 @@ trigger:
       - main
   paths:
     include:
-      - 'CASSD/CAS.Backend/CAS.Backend/*'
+      - CASSD/CAS.Backend/CAS.Backend/*
 
 pool:
   vmImage: ubuntu-latest
