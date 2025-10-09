@@ -1,36 +1,35 @@
 @page "/ImportCursussen"
 @rendermode InteractiveServer
 <h3>Importeer Cursussen</h3>
-
-<EditForm Model="FormInput" OnValidSubmit="Submit" FormName="ImportForm">
+<EditForm Model="FormInput" OnValidSubmit="Submit" FormName="ImportForm" class="container mt-4">
     <DataAnnotationsValidator/>
-    <div class="cursusbestand-input">
-        <ValidationMessage For="() => FormInput!.File"/>
-        <label>
+    <div class="mb-3 cursusbestand-input">
+        <ValidationMessage For="() => FormInput!.File" class="text-danger"/>
+        <label class="form-label d-block">
             Bestand:
-            <InputFile OnChange="LoadFile"/>
+            <InputFile OnChange="LoadFile" class="form-control"/>
         </label>
     </div>
-    <div class="startdatum-input">
-        <label>
+    <div class="mb-3 startdatum-input">
+        <label class="form-label d-block">
             Startdatum:
-            <InputDate @bind-Value="FormInput!.StartDate"/>
+            <InputDate @bind-Value="FormInput!.StartDate" class="form-control"/>
         </label>
     </div>
-    <div class="einddatum-input">
-        <label>
+    <div class="mb-3 einddatum-input">
+        <label class="form-label d-block">
             Einddatum:
-            <InputDate @bind-Value="FormInput!.EndDate"/>
+            <InputDate @bind-Value="FormInput!.EndDate" class="form-control"/>
         </label>
     </div>
-    <button type="submit">Invoeren</button>
+    <button type="submit" class="btn btn-primary">Invoeren</button>
     @if (!ResultSuccess && ResultMessage != null)
-    {   
-        <p class="result-message" style="color: red;">@ResultMessage</p>   
+    {
+        <p class="alert alert-danger mt-3 result-message">@ResultMessage</p>
     }
-    
+
     @if (ResultSuccess && ResultMessage != null)
     {
-        <p class="result-message" style="color: green;">@ResultMessage</p>   
+        <p class="alert alert-success mt-3 result-message">@ResultMessage</p>
     }
 </EditForm>
