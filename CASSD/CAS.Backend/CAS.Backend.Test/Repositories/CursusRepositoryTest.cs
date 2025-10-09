@@ -1,6 +1,4 @@
-using CAS.Backend.DTO;
 using CAS.Backend.EFMappings;
-using CAS.Backend.Exceptions;
 using CAS.Backend.Models;
 using CAS.Backend.Repositories;
 using Microsoft.Data.Sqlite;
@@ -10,8 +8,8 @@ namespace CAS.Backend.Test.Repositories;
 
 public class CursusRepositoryTest : IDisposable
 {
-    private DbContextOptions<CasContext> _options;
-    private SqliteConnection _connection;
+    private readonly DbContextOptions<CasContext> _options;
+    private readonly SqliteConnection _connection;
 
     public CursusRepositoryTest()
     {

@@ -9,8 +9,8 @@ namespace CAS.Backend.Test.Services;
 
 public class InstantieImportServiceTest
 {
-    private Mock<ICursusRepository> _repositoryMock;
-    private InstantieImportService _importService;
+    private readonly Mock<ICursusRepository> _repositoryMock;
+    private readonly InstantieImportService _importService;
 
     public InstantieImportServiceTest()
     {
@@ -298,6 +298,7 @@ public class InstantieImportServiceTest
     [InlineData(9, 10, 10000)]
     public void ImportFile_ThrowsExceptionIfDateIsInvalid(int day, int month, int year)
     {
+        //Arrange
         var inputStream = new MemoryStream($"""
                                         Titel: C# Programmeren
                                         Cursuscode: CNETIN
@@ -305,8 +306,10 @@ public class InstantieImportServiceTest
                                         Startdatum: {day}/{month}/{year}
                                         """.Select(c => (byte)c).ToArray());
         
+        //Act
         var act = () => _importService.ImportFile(inputStream, DateOnly.MinValue, DateOnly.MaxValue);
         
+        //Assert
         var exception = Assert.Throws<ImportFailedException>(act);
         Assert.Equal("Bestand is niet in correct formaat op regel 4.", exception.Message);
     }

@@ -3,7 +3,6 @@ using CAS.Backend.DTO;
 using CAS.Backend.Exceptions;
 using CAS.Backend.Models;
 using CAS.Backend.Repositories;
-using Microsoft.AspNetCore.Components.Web;
 
 namespace CAS.Backend.Services;
 

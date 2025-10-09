@@ -15,9 +15,9 @@ public class CursusController(
     ) : ControllerBase
 {
     [HttpGet("GetCursusInstanties")]
-    public IEnumerable<CursusInstantieDTO> GetAllCursusInstanties()
+    public IEnumerable<CursusInstantieDto> GetAllCursusInstanties()
     {
-        return cursusRepository.GetPlannedCursussenQuery().Select(ci => new CursusInstantieDTO
+        return cursusRepository.GetPlannedCursussenQuery().Select(ci => new CursusInstantieDto
         {
             Code = ci.Cursus.Code,
             Datum = ci.Datum,
@@ -27,12 +27,12 @@ public class CursusController(
     }
 
     [HttpPost("GetCursusInstantiesWithinDateRange")]
-    public IEnumerable<CursusInstantieDTO> GetCursusInstantiesWithinDateRange([FromBody] GetCursusInstantiesWithinDateRangeCommand command)
+    public IEnumerable<CursusInstantieDto> GetCursusInstantiesWithinDateRange([FromBody] GetCursusInstantiesWithinDateRangeCommand command)
     {
         return cursusRepository.GetPlannedCursussenQuery()
             .Where(ci => ci.Datum.AddDays(ci.Cursus.Duur - 1) >= command.StartDate && ci.Datum <= command.EndDate)
             .OrderBy(ci => ci.Datum)
-            .Select(ci => new CursusInstantieDTO 
+            .Select(ci => new CursusInstantieDto 
                 {
                     Code = ci.Cursus.Code,
                     Datum = ci.Datum,

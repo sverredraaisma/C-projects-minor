@@ -1,6 +1,6 @@
 namespace CAS.Backend.DTO;
 
-public class CursusInstantieDTO
+public class CursusInstantieDto
 {
     public int Duur { get; set; }
     public required string Titel { get; set; }
