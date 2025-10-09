@@ -9,7 +9,6 @@ public class CursusInstantieConfiguration : IEntityTypeConfiguration<CursusInsta
     public void Configure(EntityTypeBuilder<CursusInstantie> builder)
     {
         builder.HasKey(c => c.Id);
-        builder.HasMany(c => c.Cursisten).WithMany(c => c.CursusInstanties);
         builder.HasOne(c => c.Cursus).WithMany(c => c.CursusInstanties);
     }
 }

@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CAS.Backend.Test.Repositories;
 
-public class CursusRepositoryTest : IDisposable, IAsyncDisposable
+public class CursusRepositoryTest : IDisposable
 {
     private DbContextOptions<CasContext> _options;
     private SqliteConnection _connection;
@@ -200,10 +200,5 @@ public class CursusRepositoryTest : IDisposable, IAsyncDisposable
     public void Dispose()
     {
         _connection.Dispose();
-    }
-
-    public async ValueTask DisposeAsync()
-    {
-        await _connection.DisposeAsync();
     }
 }
