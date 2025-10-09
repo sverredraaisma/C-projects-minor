@@ -22,3 +22,11 @@ Nieuwe user stories:
 
 Overig:
 - Opmaak van cursusoverzicht verbeteren
+
+## Sprint 3:
+Nieuwe user stories:
+- Cursusoverzicht tonen: Weeknummer kiezen: Weeknummer (en jaar) kiezen
+- Cursusoverzicht tonen: Lijst tonen: lijst in gekozen week tonen
+- Cursusoverzicht tonen: Weeknummer kiezen: weekoverzicht in favorieten
+- Cursusoverzicht tonen: Weeknummer kiezen: Navigeren naar volgende en vorige week
+

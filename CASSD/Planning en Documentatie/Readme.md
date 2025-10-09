@@ -1,2 +1,5 @@
 De url waar de website op beschikbaar wordt gemaakt na de docker compose up is:
-> [https://localhost:5000/](https://localhost:5000/)
+> ```shell
+> docker-compose -f ../docker-compose.yml up
+> ```
+> [http://localhost:5000/](http://localhost:5000/)
