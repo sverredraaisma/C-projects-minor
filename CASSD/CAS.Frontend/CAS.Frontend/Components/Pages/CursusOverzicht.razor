@@ -4,7 +4,17 @@
 
 <PageTitle>Cursusoverzicht</PageTitle>
 
-<h3>Cursusoverzicht @Jaar Week @Week</h3>
+<h3>Cursusoverzicht</h3>
+<div class="d-flex align-items-center gap-3">
+    <button @onclick="RedirectToPreviousWeek" class="btn btn-primary previous-week-button">Vorige Week</button>
+    <label class="mb-0 week-input"> Week
+        <InputNumber TValue="int" Value="Week" min="1" max="53" step="1" ValueChanged="i => RedirectToOtherWeek(i)" ValueExpression="() => Week"/>
+    </label>
+    <label class="mb-0 jaar-input"> Jaar
+        <InputNumber TValue="int" Value="Jaar" min="1" max="9999" step="1" ValueChanged="i => RedirectToOtherJaar(i)" ValueExpression="() => Jaar"/>
+    </label>
+    <button @onclick="RedirectToNextWeek" class="btn btn-primary next-week-button">Volgende Week</button>
+</div>
 
 
 <table class="table table-striped">
