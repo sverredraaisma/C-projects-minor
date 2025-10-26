@@ -11,4 +11,6 @@ public class DocumentCertification
     public required DateOnly IssuedOn { get; set; }
     public required DateOnly ExpiresOn { get; set; }
     public required bool IsValid { get; set; }
+    [StringLength(100)]
+    public required string FileName { get; set; }
 }
