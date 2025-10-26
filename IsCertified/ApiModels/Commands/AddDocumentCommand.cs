@@ -1,3 +1,5 @@
+using Microsoft.AspNetCore.Http;
+
 namespace ApiModels.Commands;
 
 public record AddDocumentCommand(
