@@ -4,5 +4,5 @@ namespace Backend.Services;
 
 public interface IKeyGenService
 {
-    public KeyPair GenerateKeyPair(Institiute institute);
+    public KeyPair GenerateKeyPair();
 }
