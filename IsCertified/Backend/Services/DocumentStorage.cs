@@ -4,11 +4,9 @@ public class DocumentStorage : IDocumentStorage
 {
     private readonly string _storagePath;
 
-    public DocumentStorage(IConfiguration configuration)
+    public DocumentStorage(string? storagePath)
     {
-        _storagePath = configuration["Storage:DocumentPath"] 
-            ?? throw new ArgumentNullException(nameof(configuration));
-
+        _storagePath = storagePath ?? Path.Combine(Directory.GetCurrentDirectory(), "storage");
         if (!Directory.Exists(_storagePath))
         {
             Directory.CreateDirectory(_storagePath);
