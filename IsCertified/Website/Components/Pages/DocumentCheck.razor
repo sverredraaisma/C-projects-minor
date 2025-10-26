@@ -1,0 +1,62 @@
+@page "/DocumentCheck"
+@rendermode InteractiveServer
+@using SignatureGeneration
+@using Website.Agents
+@using Website.Models.View
+@inject IDocumentAgent DocumentAgent
+@inject IKeyAgent KeyAgent
+
+<h3>DocumentCheck</h3>
+
+<EditForm Model="@_documentDetails" OnValidSubmit="@ValidateDocument">
+    <div class="form-group">
+        <label for="id">Document ID:</label>
+        <InputText id="id" class="form-control" @bind-Value="_documentDetails.Id"/>
+    </div>
+    <div class="form-group mt-2">
+        <label for="fullName">Full Name:</label>
+        <InputText id="fullName" class="form-control" @bind-Value="_documentDetails.FullName"/>
+    </div>
+    <div class="form-group mt-2">
+        <label for="issuedOn">Issued On:</label>
+        <InputDate id="issuedOn" class="form-control" @bind-Value="_documentDetails.IssuedOn"/>
+    </div>
+    <div class="form-group mt-2">
+        <label for="expiresOn">Expires On:</label>
+        <InputDate id="expiresOn" class="form-control" @bind-Value="_documentDetails.ExpiresOn"/>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Validate Document</button>
+</EditForm>
+
+@if (_isSignatureValid.HasValue)
+{
+    <div class="alert @(_isSignatureValid.Value ? "alert-success" : "alert-danger") mt-3">
+        Signature is @(_isSignatureValid.Value ? "valid" : "invalid")
+    </div>
+}
+
+@code {
+    private readonly DocumentCheckModel _documentDetails = new();
+    private bool? _isSignatureValid;
+
+    private async Task ValidateDocument()
+    {
+        var signature = await DocumentAgent.GetDocumentCertificateAsync(_documentDetails.Id!);
+
+        var signatureBytes = Convert.FromBase64String(signature);
+        var publicKeys = await KeyAgent.GetPublicKeysAsync();
+
+        _isSignatureValid = publicKeys.Any(key =>
+            SignatureService.VerifySignature(
+                new SignatureContent(
+                    _documentDetails.Id!,
+                    _documentDetails.FullName!,
+                    _documentDetails.IssuedOn,
+                    _documentDetails.ExpiresOn),
+                signatureBytes,
+                key.Key
+            )
+        );
+    }
+
+}
