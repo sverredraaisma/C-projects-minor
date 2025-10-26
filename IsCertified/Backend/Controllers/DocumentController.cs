@@ -4,6 +4,7 @@ using ApiModels.Responses;
 using Backend.Repositories;
 using Backend.Services;
 using Microsoft.AspNetCore.Mvc;
+using SignatureGeneration;
 
 namespace Backend.Controllers;
 
@@ -11,7 +12,8 @@ namespace Backend.Controllers;
 [Route("[controller]")]
 public class DocumentController(
     IDocumentRepository documentRepository, 
-    IDocumentStorage documentStorage) : ControllerBase
+    IDocumentStorage documentStorage,
+    IKeyPairRepository keyPairRepository) : ControllerBase
 {
 
     [HttpGet]
@@ -28,7 +30,7 @@ public class DocumentController(
 
     [HttpPost("register")]
     [Consumes("multipart/form-data")]
-    public async Task<string> RegisterDocument(AddDocumentCommand documentCommand)
+    public async Task<string> RegisterDocument([FromForm] AddDocumentCommand documentCommand)
     {
         var id = documentRepository.AddDocument(documentCommand);
         await using var stream = documentCommand.Document.OpenReadStream();
@@ -41,7 +43,7 @@ public class DocumentController(
     [HttpGet("{documentId}")]
     [ProducesResponseType<Error>(StatusCodes.Status404NotFound, "application/json")]
     [Produces("application/pdf")]
-    public IActionResult GetDocument(string documentId)
+    public IActionResult GetDocument([FromRoute] string documentId)
     {
         documentId = documentId.ToUpper();
         
@@ -57,7 +59,7 @@ public class DocumentController(
     [HttpGet("{documentId}/data")]
     [ProducesResponseType<Error>(StatusCodes.Status404NotFound, "application/json")]
     [ProducesResponseType<DocumentCertificationResponse>(StatusCodes.Status200OK, "application/json")]
-    public IActionResult GetDocumentData(string documentId)
+    public IActionResult GetDocumentData([FromRoute] string documentId)
     {
         documentId = documentId.ToUpper();
         
@@ -70,5 +72,24 @@ public class DocumentController(
             documentData.IssuedOn,
             documentData.ExpiresOn,
             documentData.IsValid));
+    }
+    
+    [HttpGet("{documentId}/signature")]
+    [ProducesResponseType<Error>(StatusCodes.Status404NotFound, "application/json")]
+    [ProducesResponseType<string>(StatusCodes.Status200OK, "application/json")]
+    public IActionResult GetSignatureDocument([FromRoute] string documentId)
+    {
+        documentId = documentId.ToUpper();
+        
+        var documentData = documentRepository.GetDocument(documentId);
+        if (documentData == null) return NotFound(Errors.DocumentNotFound);
+        
+        var latestKeyPair = keyPairRepository.GetLatestKeyPair();
+
+        var signature = SignatureService.GenerateSignature(
+            new SignatureContent(documentData.Id, documentData.FullName, documentData.IssuedOn, documentData.ExpiresOn),
+            latestKeyPair.PrivateKey);
+        
+        return Ok(Convert.ToBase64String(signature));
     }
 }
