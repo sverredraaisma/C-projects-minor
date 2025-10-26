@@ -42,7 +42,7 @@ public class DocumentController(
 
     [HttpGet("{documentId}")]
     [ProducesResponseType<Error>(StatusCodes.Status404NotFound, "application/json")]
-    [Produces("application/pdf")]
+    [ProducesResponseType<FileResult>(StatusCodes.Status200OK, "application/pdf")]
     public IActionResult GetDocument([FromRoute] string documentId)
     {
         documentId = documentId.ToUpper();

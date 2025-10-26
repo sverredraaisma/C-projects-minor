@@ -10,6 +10,7 @@ public class KeyController(
     IKeyPairRepository keyPairRepository) : ControllerBase
 {
 
+    [HttpGet]
     public IEnumerable<PublicKey> GetPublicKeys()
     {
         return keyPairRepository.GetPublicKeys();
