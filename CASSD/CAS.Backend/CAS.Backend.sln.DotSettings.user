@@ -1,0 +1,13 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/dotCover/Editor/HighlightingSourceSnapshotLocation/@EntryValue">C:\Users\Sverr\AppData\Local\JetBrains\Rider2025.2\resharper-host\temp\Rider\vAny\CoverageData\_CAS.Backend.-1043792634\Snapshot\snapshot.utdcvr</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=0a107cd9_002D9c0e_002D4b90_002D9fde_002D8deab4fd090f/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from Solution" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Solution /&gt;&#xD;
+&lt;/SessionState&gt;</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=ede853e9_002D11b1_002D4f07_002D8fd1_002D360bcafe4f5a/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="GetPlannedCursussen_ShouldReturnCursusinstantiesInDatabase" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;xUnit::001C84D7-A5B1-48E1-B891-C9A2634E0BAC::net9.0::CAS.Backend.Test.Repositories.CursusRepositoryTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::001C84D7-A5B1-48E1-B891-C9A2634E0BAC::net9.0::CAS.Backend.Test.Services.InstantieImportServiceTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::001C84D7-A5B1-48E1-B891-C9A2634E0BAC::net9.0::CAS.Backend.Test.Controllers.CursusControllerTest.GetAllCursusInstanties_ShouldMapInstantiesToDTO&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::001C84D7-A5B1-48E1-B891-C9A2634E0BAC::net9.0::CAS.Backend.Test.Controllers.CursusControllerTest&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
