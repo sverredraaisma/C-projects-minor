@@ -25,7 +25,8 @@ public class DocumentController(
                 d.FullName,
                 d.IssuedOn,
                 d.ExpiresOn,
-                d.IsValid));
+                d.IsValid,
+                d.FileName));
     }
 
     [HttpPost("register")]
@@ -71,7 +72,8 @@ public class DocumentController(
             documentData.FullName,
             documentData.IssuedOn,
             documentData.ExpiresOn,
-            documentData.IsValid));
+            documentData.IsValid,
+            documentData.FileName));
     }
     
     [HttpGet("{documentId}/signature")]

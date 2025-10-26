@@ -1,0 +1,55 @@
+@page "/DocumentInput"
+@rendermode InteractiveServer
+@using Website.Models.View
+@using Website.Agents
+@inject IDocumentAgent DocumentAgent
+
+<h3>DocumentInput</h3>
+
+<EditForm Model="@_documentCommand" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+
+    <div class="form-group">
+        <label for="fullName">Full Name:</label>
+        <InputText id="fullName" @bind-Value="_documentCommand.FullName" class="form-control"/>
+    </div>
+
+    <div class="form-group">
+        <label for="issuedOn">Issued On:</label>
+        <InputDate id="issuedOn" @bind-Value="_documentCommand.IssuedOn" class="form-control"/>
+    </div>
+
+    <div class="form-group">
+        <label for="expiresOn">Expires On:</label>
+        <InputDate id="expiresOn" @bind-Value="_documentCommand.ExpiresOn" class="form-control"/>
+    </div>
+
+    <div class="form-group">
+        <label for="documentFile">Document File:</label>
+        <InputFile id="documentFile" OnChange="HandleFileSelected" class="form-control"/>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">Submit</button>
+</EditForm>
+
+@code {
+    private DocumentRegistration _documentCommand = new();
+    private IBrowserFile? _selectedFile;
+
+    private void HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        _selectedFile = e.File;
+        _documentCommand.Document = _selectedFile;
+    }
+
+    private async Task HandleValidSubmit()
+    {
+        if (_selectedFile != null && !string.IsNullOrWhiteSpace(_documentCommand.FullName))
+        {
+            _documentCommand.Document = _selectedFile;
+            await DocumentAgent.AddDocumentAsync(_documentCommand);
+            _documentCommand = new DocumentRegistration();
+        }
+    }
+}
