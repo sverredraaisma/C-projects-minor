@@ -12,8 +12,7 @@ public class KeyGenService : IKeyGenService
         {
             PublicKey = rsa.ExportRSAPublicKey(),
             PrivateKey = rsa.ExportRSAPrivateKey(),
-            CreatedOn = DateTime.UtcNow,
-            IsValid = true
+            CreatedOn = DateTime.UtcNow
         };
     }
 }

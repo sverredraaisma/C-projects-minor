@@ -6,8 +6,9 @@ public class DocumentCertification
 {
     [StringLength(7)]
     public required string Id { get; set; }
+    [StringLength(255)]
     public required string FullName { get; set; }
-    public required DateTime IssuedOn { get; set; }
-    public required DateTime ExpiresOn { get; set; }
+    public required DateOnly IssuedOn { get; set; }
+    public required DateOnly ExpiresOn { get; set; }
     public required bool IsValid { get; set; }
 }
