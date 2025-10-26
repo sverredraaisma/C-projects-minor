@@ -13,7 +13,7 @@ public class SignatureService
     private static byte[] SignData(byte[] data, byte[] privateKey)
     {
         using var rsa = RSA.Create();
-        rsa.ImportPkcs8PrivateKey(privateKey, out _);
+        rsa.ImportRSAPrivateKey(privateKey, out _);
         return rsa.SignData(data, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
     }
 
@@ -27,7 +27,7 @@ public class SignatureService
     private static bool VerifySignatureData(byte[] data, byte[] signature, byte[] publicKey)
     {
         using var rsa = RSA.Create();
-        rsa.ImportSubjectPublicKeyInfo(publicKey, out _);
+        rsa.ImportRSAPublicKey(publicKey, out _);
         return rsa.VerifyData(data, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
     }
 
