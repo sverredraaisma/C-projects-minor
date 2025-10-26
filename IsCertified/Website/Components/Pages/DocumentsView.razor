@@ -1,0 +1,49 @@
+@page "/DocumentsView"
+@rendermode InteractiveServer
+@using ApiModels.Responses
+@using Website.Agents
+@inject IDocumentAgent DocumentAgent
+
+<h3>Documents Overview</h3>
+
+@if (_documents == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Issued On</th>
+            <th>Expires On</th>
+            <th>Is Valid</th>
+            <th>File Name</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var doc in _documents)
+        {
+            <tr>
+                <td>@doc.Id</td>
+                <td>@doc.FullName</td>
+                <td>@doc.IssuedOn.ToShortDateString()</td>
+                <td>@doc.ExpiresOn.ToShortDateString()</td>
+                <td>@doc.IsValid</td>
+                <td>@doc.FileName</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+
+@code {
+    private DocumentCertificationResponse[]? _documents;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _documents = (await DocumentAgent.GetDocumentsAsync()).ToArray();
+    }
+}

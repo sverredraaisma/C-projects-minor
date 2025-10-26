@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace ApiModels.Responses;
 
 public record DocumentCertificationResponse(
@@ -7,4 +5,5 @@ public record DocumentCertificationResponse(
     string FullName, 
     DateOnly IssuedOn, 
     DateOnly ExpiresOn, 
-    bool IsValid);
+    bool IsValid,
+    string FileName);
