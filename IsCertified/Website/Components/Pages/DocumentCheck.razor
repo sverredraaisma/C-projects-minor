@@ -1,5 +1,7 @@
 @page "/DocumentCheck"
 @rendermode InteractiveServer
+@using System.Buffers.Text
+@using System.Text
 @using SignatureGeneration
 @using Website.Agents
 @using Website.Models.View
@@ -39,11 +41,32 @@
     private readonly DocumentCheckModel _documentDetails = new();
     private bool? _isSignatureValid;
 
+    [SupplyParameterFromQuery]
+    private string? Content { get; set; }
+    [SupplyParameterFromQuery]
+    private string? Signature { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Content == null) return;
+
+        var data = Encoding.UTF8.GetString(Base64Url.DecodeFromChars(Content)).Split(',');
+
+        if (data.Length != 4) return;
+
+        _documentDetails.Id = data[0];
+        _documentDetails.FullName = data[1];
+        _documentDetails.IssuedOn = DateOnly.ParseExact(data[2], "yyyy-MM-dd");
+        _documentDetails.ExpiresOn = DateOnly.ParseExact(data[3], "yyyy-MM-dd");
+
+        await ValidateDocument();
+    }
+
     private async Task ValidateDocument()
     {
-        var signature = await DocumentAgent.GetDocumentCertificateAsync(_documentDetails.Id!);
+        var signature = Signature ?? await DocumentAgent.GetDocumentCertificateAsync(_documentDetails.Id!);
 
-        var signatureBytes = Convert.FromBase64String(signature);
+        var signatureBytes = Base64Url.DecodeFromChars(signature);
         var publicKeys = await KeyAgent.GetPublicKeysAsync();
 
         _isSignatureValid = publicKeys.Any(key =>
