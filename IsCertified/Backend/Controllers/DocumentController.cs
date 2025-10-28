@@ -1,3 +1,4 @@
+using System.Buffers.Text;
 using ApiModels;
 using ApiModels.Commands;
 using ApiModels.Responses;
@@ -13,7 +14,8 @@ namespace Backend.Controllers;
 public class DocumentController(
     IDocumentRepository documentRepository, 
     IDocumentStorage documentStorage,
-    IKeyPairRepository keyPairRepository) : ControllerBase
+    IKeyPairRepository keyPairRepository,
+    IQrCodeService qrCodeService) : ControllerBase
 {
 
     [HttpGet]
@@ -96,6 +98,27 @@ public class DocumentController(
             new SignatureContent(documentData.Id, documentData.FullName, documentData.IssuedOn, documentData.ExpiresOn),
             latestKeyPair.PrivateKey);
         
-        return Ok(Convert.ToBase64String(signature));
+        return Ok(Base64Url.EncodeToString(signature));
+    }
+
+    [HttpGet("{documentId}/qrcode")]
+    [ProducesResponseType<Error>(StatusCodes.Status404NotFound, "application/json")]
+    [ProducesResponseType<FileResult>(StatusCodes.Status200OK, "application/png")]
+    public IActionResult GetQrCodeDocument([FromRoute] string documentId)
+    {
+        documentId = documentId.ToUpper();
+        
+        var documentData = documentRepository.GetDocument(documentId);
+        if (documentData == null) return NotFound(Errors.DocumentNotFound);
+        
+        var latestKeyPair = keyPairRepository.GetLatestKeyPair();
+
+        var signature = SignatureService.GenerateSignature(
+            new SignatureContent(documentData.Id, documentData.FullName, documentData.IssuedOn, documentData.ExpiresOn),
+            latestKeyPair.PrivateKey);
+        
+        var memStream = new MemoryStream(qrCodeService.GenerateQrCode(documentData, signature));
+        
+        return File(memStream, "application/png", documentId + "-qr.png");
     }
 }
