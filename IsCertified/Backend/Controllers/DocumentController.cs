@@ -35,7 +35,7 @@ public class DocumentController(
     {
         var id = documentRepository.AddDocument(documentCommand);
         await using var stream = documentCommand.Document.OpenReadStream();
-        var fileName = $"{documentCommand.Document.FileName}-{id}.pdf";
+        var fileName = $"{id}-{documentCommand.Document.FileName}.pdf";
         await documentStorage.SaveDocumentAsync(fileName, stream);
         
         return id;
@@ -44,17 +44,21 @@ public class DocumentController(
     [HttpGet("{documentId}")]
     [ProducesResponseType<Error>(StatusCodes.Status404NotFound, "application/json")]
     [ProducesResponseType<FileResult>(StatusCodes.Status200OK, "application/pdf")]
-    public IActionResult GetDocument([FromRoute] string documentId)
+    public async Task<IActionResult> GetDocument([FromRoute] string documentId)
     {
         documentId = documentId.ToUpper();
         
         var documentData = documentRepository.GetDocument(documentId);
         if (documentData == null) return NotFound(Errors.DocumentNotFound);
         
-        var fileName = $"{documentData.FileName}-{documentId}.pdf";
-        using var stream = documentStorage.GetDocument(fileName);
+        var fileName = $"{documentId}-{documentData.FileName}";
+        await using var stream = documentStorage.GetDocument(fileName);
         
-        return File(stream, "application/pdf", fileName);
+        var memStream = new MemoryStream();
+        await stream.CopyToAsync(memStream);
+        memStream.Position = 0;
+        
+        return File(memStream, "application/pdf", fileName);
     }
     
     [HttpGet("{documentId}/data")]
