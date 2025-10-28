@@ -15,6 +15,8 @@ var connectionString = Environment.GetEnvironmentVariable("IsCertifiedDB")
 
 var documentStorageDirectory = Environment.GetEnvironmentVariable("DocumentPath") 
                                ?? builder.Configuration.GetSection("Storage")["DocumentPath"];
+var websiteUrl = Environment.GetEnvironmentVariable("WebsiteUrl") 
+                 ?? builder.Configuration["WebsiteUrl"];
 
 builder.Services.AddDbContext<BackendContext>(b => b.UseNpgsql(connectionString));
 
@@ -22,6 +24,7 @@ builder.Services.AddScoped<IKeyGenService, KeyGenService>();
 builder.Services.AddScoped<IKeyPairRepository, KeyPairRepository>();
 builder.Services.AddScoped<IDocumentRepository, DocumentRepository>();
 builder.Services.AddSingleton<IDocumentStorage>(new DocumentStorage(documentStorageDirectory));
+builder.Services.AddSingleton<IQrCodeService>(new QrCodeService(websiteUrl ?? "http://localhost:5000"));
 
 var app = builder.Build();
 
