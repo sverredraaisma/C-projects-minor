@@ -2,6 +2,7 @@ using System.Buffers.Text;
 using ApiModels;
 using ApiModels.Commands;
 using ApiModels.Responses;
+using Backend.Models;
 using Backend.Repositories;
 using Backend.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -15,7 +16,8 @@ public class DocumentController(
     IDocumentRepository documentRepository, 
     IDocumentStorage documentStorage,
     IKeyPairRepository keyPairRepository,
-    IQrCodeService qrCodeService) : ControllerBase
+    IQrCodeService qrCodeService,
+    IPdfWatermarkService pdfWatermarkService) : ControllerBase
 {
 
     [HttpGet]
@@ -62,6 +64,58 @@ public class DocumentController(
         
         return File(memStream, "application/pdf", fileName);
     }
+
+    [HttpGet("{documentId}/watermark")]
+    [ProducesResponseType<Error>(StatusCodes.Status404NotFound, "application/json")]
+    [ProducesResponseType<FileResult>(StatusCodes.Status200OK, "application/pdf")]
+    public async Task<IActionResult> GetMarkedDocument([FromRoute] string documentId)
+    {
+        documentId = documentId.ToUpper();
+        
+        var documentData = documentRepository.GetDocument(documentId);
+        if (documentData == null) return NotFound(Errors.DocumentNotFound);
+        
+        var fileName = $"{documentId}-{documentData.FileName}";
+        await using var stream = documentStorage.GetDocument(fileName);
+        
+        var memStream = new MemoryStream();
+        await stream.CopyToAsync(memStream);
+        memStream.Position = 0;
+
+        var markedDocument = pdfWatermarkService.AddWatermarkToDocument(
+            memStream,
+            documentData,
+            qrCodeService.GenerateQrCode(documentData, null)
+        );
+        
+        return File(markedDocument, "application/pdf", fileName);
+    }
+
+    [HttpGet("{documentId}/offlineWatermark")]
+    [ProducesResponseType<Error>(StatusCodes.Status404NotFound, "application/json")]
+    [ProducesResponseType<FileResult>(StatusCodes.Status200OK, "application/pdf")]
+    public async Task<IActionResult> GetOfflineMarkedDocument([FromRoute] string documentId)
+    {
+        documentId = documentId.ToUpper();
+        
+        var documentData = documentRepository.GetDocument(documentId);
+        if (documentData == null) return NotFound(Errors.DocumentNotFound);
+        
+        var fileName = $"{documentId}-{documentData.FileName}";
+        await using var stream = documentStorage.GetDocument(fileName);
+        
+        var memStream = new MemoryStream();
+        await stream.CopyToAsync(memStream);
+        memStream.Position = 0;
+
+        var markedDocument = pdfWatermarkService.AddWatermarkToDocument(
+            memStream,
+            documentData,
+            qrCodeService.GenerateQrCode(documentData, GetSignatureDocument(documentData))
+        );
+        
+        return File(markedDocument, "application/pdf", fileName);
+    }
     
     [HttpGet("{documentId}/data")]
     [ProducesResponseType<Error>(StatusCodes.Status404NotFound, "application/json")]
@@ -92,13 +146,7 @@ public class DocumentController(
         var documentData = documentRepository.GetDocument(documentId);
         if (documentData == null) return NotFound(Errors.DocumentNotFound);
         
-        var latestKeyPair = keyPairRepository.GetLatestKeyPair();
-
-        var signature = SignatureService.GenerateSignature(
-            new SignatureContent(documentData.Id, documentData.FullName, documentData.IssuedOn, documentData.ExpiresOn),
-            latestKeyPair.PrivateKey);
-        
-        return Ok(Base64Url.EncodeToString(signature));
+        return Ok(Base64Url.EncodeToString(GetSignatureDocument(documentData)));
     }
 
     [HttpGet("{documentId}/qrcode")]
@@ -111,14 +159,17 @@ public class DocumentController(
         var documentData = documentRepository.GetDocument(documentId);
         if (documentData == null) return NotFound(Errors.DocumentNotFound);
         
-        var latestKeyPair = keyPairRepository.GetLatestKeyPair();
-
-        var signature = SignatureService.GenerateSignature(
-            new SignatureContent(documentData.Id, documentData.FullName, documentData.IssuedOn, documentData.ExpiresOn),
-            latestKeyPair.PrivateKey);
-        
-        var memStream = new MemoryStream(qrCodeService.GenerateQrCode(documentData, signature));
+        var memStream = new MemoryStream(qrCodeService.GenerateQrCode(documentData, GetSignatureDocument(documentData)));
         
         return File(memStream, "application/png", documentId + "-qr.png");
+    }
+
+    private byte[] GetSignatureDocument(DocumentCertification documentData)
+    {
+        var latestKeyPair = keyPairRepository.GetLatestKeyPair();
+
+        return SignatureService.GenerateSignature(
+            new SignatureContent(documentData.Id, documentData.FullName, documentData.IssuedOn, documentData.ExpiresOn),
+            latestKeyPair.PrivateKey);
     }
 }

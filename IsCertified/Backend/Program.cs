@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Backend.EFMappings;
+using Backend.Models;
 using Backend.Repositories;
 using Backend.Services;
 using Microsoft.EntityFrameworkCore;
@@ -23,8 +24,10 @@ builder.Services.AddDbContext<BackendContext>(b => b.UseNpgsql(connectionString)
 builder.Services.AddScoped<IKeyGenService, KeyGenService>();
 builder.Services.AddScoped<IKeyPairRepository, KeyPairRepository>();
 builder.Services.AddScoped<IDocumentRepository, DocumentRepository>();
+builder.Services.AddScoped<IPdfWatermarkService, PdfWatermarkService>();
+builder.Services.AddScoped<IQrCodeService, QrCodeService>();
+builder.Services.AddSingleton(new CertificationWebsite(websiteUrl ?? "http://localhost:5000"));
 builder.Services.AddSingleton<IDocumentStorage>(new DocumentStorage(documentStorageDirectory));
-builder.Services.AddSingleton<IQrCodeService>(new QrCodeService(websiteUrl ?? "http://localhost:5000"));
 
 var app = builder.Build();
 

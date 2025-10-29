@@ -5,17 +5,17 @@ using QRCoder;
 
 namespace Backend.Services;
 
-public class QrCodeService(string websiteUrl) : IQrCodeService
+public class QrCodeService(CertificationWebsite website) : IQrCodeService
 {
-    private string CreateSignatureUrl(DocumentCertification document, byte[] signature)
+    private string CreateSignatureUrl(DocumentCertification document, byte[]? signature)
     {
         var documentData = $"{document.Id},{document.FullName},{document.IssuedOn:yyyy-MM-dd},{document.ExpiresOn:yyyy-MM-dd}";
         var documentBytes = Encoding.UTF8.GetBytes(documentData);
 
-        return $"{websiteUrl}?content={Base64Url.EncodeToString(documentBytes)}&signature={Base64Url.EncodeToString(signature)}";
+        return $"{website.Url}?content={Base64Url.EncodeToString(documentBytes)}" + (signature == null ? "" : $"&signature={Base64Url.EncodeToString(signature)}");
     }
 
-    public byte[] GenerateQrCode(DocumentCertification document, byte[] signature)
+    public byte[] GenerateQrCode(DocumentCertification document, byte[]? signature)
     {
         var url = CreateSignatureUrl(document, signature);
         var qrGenerator = new QRCodeGenerator();
