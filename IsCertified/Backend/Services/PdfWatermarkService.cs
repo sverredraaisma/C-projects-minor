@@ -18,18 +18,19 @@ public class PdfWatermarkService(CertificationWebsite website) : IPdfWatermarkSe
         var pdfDocument = new PdfDocument(pdfReader, pdfWriter);
         var doc = new Document(pdfDocument);
 
-        for (int i = 1; i <= pdfDocument.GetNumberOfPages(); i++)
+        for (var i = 1; i <= pdfDocument.GetNumberOfPages(); i++)
         {
             var page = pdfDocument.GetPage(i);
             var pageSize = page.GetPageSize();
             var canvas = new PdfCanvas(page);
-
-            // Draw rectangle
+            
+            // Draw watermark box
             canvas.SaveState()
                 .SetStrokeColor(ColorConstants.BLACK)
+                .SetFillColor(ColorConstants.WHITE)
                 .SetLineWidth(0.5f)
                 .Rectangle(pageSize.GetWidth() - 260, 20, 240, 100)
-                .Stroke()
+                .FillStroke()
                 .RestoreState();
 
             // Add certification text
@@ -41,7 +42,8 @@ public class PdfWatermarkService(CertificationWebsite website) : IPdfWatermarkSe
 
             var paragraph = new Paragraph(text)
                 .SetFontSize(8)
-                .SetFixedPosition(pageSize.GetWidth() - 250, 40, 190);
+                .SetFixedPosition(pageSize.GetWidth() - 250, 40, 190)
+                .SetPageNumber(i);
 
             doc.Add(paragraph);
 
@@ -50,7 +52,8 @@ public class PdfWatermarkService(CertificationWebsite website) : IPdfWatermarkSe
             var image = new Image(qrCodeImage)
                 .SetFixedPosition(pageSize.GetWidth() - 110, 25)
                 .SetWidth(80)
-                .SetHeight(80);
+                .SetHeight(80)
+                .SetPageNumber(i);
 
             doc.Add(image);
         }
