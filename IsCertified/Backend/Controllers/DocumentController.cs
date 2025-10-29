@@ -39,7 +39,7 @@ public class DocumentController(
     {
         var id = documentRepository.AddDocument(documentCommand);
         await using var stream = documentCommand.Document.OpenReadStream();
-        var fileName = $"{id}-{documentCommand.Document.FileName}.pdf";
+        var fileName = $"{id}-{documentCommand.Document.FileName}";
         await documentStorage.SaveDocumentAsync(fileName, stream);
         
         return id;
