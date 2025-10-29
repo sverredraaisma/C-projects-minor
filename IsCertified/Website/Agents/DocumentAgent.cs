@@ -34,4 +34,14 @@ public class DocumentAgent(AgentUrl<DocumentAgent> agentUrl) : IDocumentAgent
     {
         return _baseUrl.AppendPathSegment(documentId).AppendPathSegment("signature").GetStringAsync();
     }
+    
+    public string GetMarkedDocumentUrl(string documentId)
+    {
+        return _baseUrl.AppendPathSegment(documentId).AppendPathSegment("watermark").ToString();
+    }
+    
+    public string GetOfflineMarkedDocumentUrl(string documentId)
+    {
+        return _baseUrl.AppendPathSegment(documentId).AppendPathSegment("offlineWatermark").ToString();
+    }
 }

@@ -21,6 +21,8 @@ else
             <th>Expires On</th>
             <th>Is Valid</th>
             <th>File Name</th>
+            <th>Download pdf (simplified qrcode)</th>
+            <th>Download pdf (full qrcode)</th>
         </tr>
         </thead>
         <tbody>
@@ -33,6 +35,8 @@ else
                 <td>@doc.ExpiresOn.ToShortDateString()</td>
                 <td>@doc.IsValid</td>
                 <td>@doc.FileName</td>
+                <td><a href="@DocumentAgent.GetMarkedDocumentUrl(doc.Id)">Download</a></td>
+                <td><a href="@DocumentAgent.GetOfflineMarkedDocumentUrl(doc.Id)">Download</a></td>
             </tr>
         }
         </tbody>
