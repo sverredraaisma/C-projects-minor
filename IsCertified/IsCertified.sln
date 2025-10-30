@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiModels", "ApiModels\ApiM
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignatureGeneration", "SignatureGeneration\SignatureGeneration.csproj", "{953038A4-7A96-4340-B8F7-3586E0D8CC88}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Backend.Test", "Backend.Test\Backend.Test.csproj", "{411A4314-90F7-47FE-8C4E-389FF2E2CEDB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -30,5 +32,9 @@ Global
 		{953038A4-7A96-4340-B8F7-3586E0D8CC88}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{953038A4-7A96-4340-B8F7-3586E0D8CC88}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{953038A4-7A96-4340-B8F7-3586E0D8CC88}.Release|Any CPU.Build.0 = Release|Any CPU
+		{411A4314-90F7-47FE-8C4E-389FF2E2CEDB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{411A4314-90F7-47FE-8C4E-389FF2E2CEDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{411A4314-90F7-47FE-8C4E-389FF2E2CEDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{411A4314-90F7-47FE-8C4E-389FF2E2CEDB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
