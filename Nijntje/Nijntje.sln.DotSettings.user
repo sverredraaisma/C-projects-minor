@@ -1,0 +1,10 @@
+﻿<wpf:ResourceDictionary xml:space="preserve" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:ss="urn:shemas-jetbrains-com:settings-storage-xaml" xmlns:wpf="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AAsyncEventingBasicConsumer_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2025_002E3_003Fresharper_002Dhost_003FSourcesCache_003Fb1b19b9a4ff99b05c3dfae09e47aeefbf7f4f2bd963c858c56745ef0214444_003FAsyncEventingBasicConsumer_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AIAsyncBasicConsumer_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2025_002E3_003Fresharper_002Dhost_003FSourcesCache_003F9551d5fde6bb15e198fc13a9d12942f93d9dd5a33dd25b73fd378a26d8cf_003FIAsyncBasicConsumer_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=1aa666b0_002D3442_002D4541_002D82c6_002Df36dd75b65eb/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="NijntjeOptionsTest" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;TestAncestor&gt;&#xD;
+    &lt;TestId&gt;xUnit::BAD25595-3554-4DC5-AFE0-74F798817787::net9.0::Core.Test.Config.NijntjeOptionsTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::BAD25595-3554-4DC5-AFE0-74F798817787::net9.0::Core.Test.Config.NijntjeContextTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::BAD25595-3554-4DC5-AFE0-74F798817787::net9.0::Core.Test.Controllers.BasicSenderTest&lt;/TestId&gt;&#xD;
+  &lt;/TestAncestor&gt;&#xD;
+&lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>
