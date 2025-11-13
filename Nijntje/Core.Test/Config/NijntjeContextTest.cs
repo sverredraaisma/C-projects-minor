@@ -69,6 +69,21 @@ public class NijntjeContextTest
     public async Task Connection_ShouldOnlyBeCreatedOnce()
     {
         //Arrange
+        var context = new NijntjeContext(_options.Object);
+        
+        //Act
+        var connection1 = context.Connection;
+        var connection2 = context.Connection;
+        
+        //Assert
+        Assert.Equal(connection1, connection2);
+        _connectionFactory.Verify(x => x.CreateConnectionAsync(It.IsAny<CancellationToken>()), Times.Once);
+    }
+    
+    [Fact]
+    public async Task Connection_ShouldOnlyBeCreatedOnceAsync()
+    {
+        //Arrange
         var connectionTask = new Task<IConnection>(() => _connection.Object );
         _connectionFactory
             .Setup(x => x.CreateConnectionAsync(It.IsAny<CancellationToken>()))
