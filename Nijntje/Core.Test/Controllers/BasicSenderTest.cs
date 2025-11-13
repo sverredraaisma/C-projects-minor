@@ -109,6 +109,32 @@ public class BasicSenderTest
     }
 
     [Fact]
+    public async Task BasicSender_ShouldPublishMessage_ThatIsNotManditory()
+    {
+        //Arrange
+        _context.Setup(x => x.ExchangeName).Returns("TestExchange");
+        var sender = new BasicSender(_context.Object);
+        
+        //Act
+        await sender.SendAsync(
+            new EventMessage(
+                "TestTopic",
+                "TestBody"
+            )
+        );
+        
+        //Assert
+        _channel.Verify(x => x.BasicPublishAsync(
+            It.IsAny<string>(), 
+            It.IsAny<string>(), 
+            false,
+            It.IsAny<BasicProperties>(),
+            It.IsAny<ReadOnlyMemory<byte>>(),
+            It.IsAny<CancellationToken>()
+        ), Times.Once);
+    }
+
+    [Fact]
     public void Dispose_ShouldDisposeChannel()
     {
         //Arrange

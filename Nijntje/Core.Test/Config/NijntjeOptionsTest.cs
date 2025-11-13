@@ -58,6 +58,19 @@ public class NijntjeOptionsTest
     }
 
     [Fact]
+    public void NijntjeOptions_ShouldHaveEmptyStringAsDefaultQueue()
+    {
+        //Act
+        var options = new NijntjeOptions
+        {
+            ExchangeName = "MVM.Test.Exchange"
+        };
+        
+        //Assert
+        Assert.Equal("", options.QueueName);
+    }
+
+    [Fact]
     public void CreateFactory_ShouldReturnAConnectionFactory()
     {
         //Arrange
@@ -65,8 +78,8 @@ public class NijntjeOptionsTest
         {
             HostName = "localhost",
             Port = 5672,
-            UserName = "guest",
-            Password = "guest",
+            UserName = "testUserName",
+            Password = "testPassword",
             ExchangeName = "MVM.Test.Exchange"
         };
         
@@ -75,5 +88,7 @@ public class NijntjeOptionsTest
         
         //Assert
         Assert.IsAssignableFrom<IConnectionFactory>(factory);
+        Assert.Equal("testPassword", factory.Password);
+        Assert.Equal("testUserName", factory.UserName);
     }
 }

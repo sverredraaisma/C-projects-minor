@@ -79,6 +79,8 @@ public class NijntjeContextTest
         var task1 = Task.Run(() => context.Connection);
         var task2 = Task.Run(() => context.Connection);
         
+        Thread.Sleep(10); //Make sure that the above tasks have both gotten to the lock
+        
         connectionTask.Start();
         
         var connection1 = await task1;
@@ -140,5 +142,18 @@ public class NijntjeContextTest
         
         //Assert
         _connection.Verify(x => x.DisposeAsync(), Times.Once);
+    }
+
+    [Fact]
+    public async Task DisposeAsync_WithoutConnectionShouldReturn()
+    {
+        //Arrange
+        var context = new NijntjeContext(_options.Object);
+        
+        //Act
+        await context.DisposeAsync();
+        
+        //Assert
+        _connection.Verify(x => x.DisposeAsync(), Times.Never);
     }
 }

@@ -2,12 +2,13 @@ using System.Text;
 using Core.Config;
 using Core.Exceptions;
 using Core.Models;
+using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 
 namespace Core.Controllers;
 
-public class BasicReceiver(INijntjeContext context) : IBasicReceiver
+public class BasicReceiver(INijntjeContext context, ILogger<BasicReceiver> _logger) : IBasicReceiver
 {
     private readonly IChannel _channel = context.CreateChannel();
     private readonly Lock _lock = new();
@@ -26,7 +27,7 @@ public class BasicReceiver(INijntjeContext context) : IBasicReceiver
             _settingUpQueue = true;
         }
         
-        var queueDeclareOk = await _channel.QueueDeclareAsync("", true, true, false);
+        var queueDeclareOk = await _channel.QueueDeclareAsync(context.QueueName, true, false, false);
         _queueName = queueDeclareOk.QueueName;
 
         var hasTopic = false;
@@ -38,7 +39,7 @@ public class BasicReceiver(INijntjeContext context) : IBasicReceiver
 
         if (!hasTopic)
         {
-            Console.WriteLine($"Queue {_queueName} has no topics");
+            _logger.LogWarning("Queue {queueName} has no topics", _queueName);
         }
     }
 

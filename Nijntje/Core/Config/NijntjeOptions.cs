@@ -10,7 +10,7 @@ public class NijntjeOptions : INijntjeOptions
     public string Password { get; set; } = "guest";
     
     public required string ExchangeName { get; set; }
-    public string QueueName { get; set; } = "MVM.BasicReceiverDemo.Queue";
+    public string QueueName { get; set; } = "";
     
     public IConnectionFactory CreateFactory()
     {
