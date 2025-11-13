@@ -339,8 +339,8 @@ public class BasicReceiverTest
         
         //Assert
         _channel.Verify(x => x.BasicConsumeAsync(
-            It.IsAny<string>(),
-            It.IsAny<bool>(),
+            "queueName",
+            false,
             It.IsAny<string>(),
             It.IsAny<bool>(),
             It.IsAny<bool>(),
@@ -482,7 +482,7 @@ public class BasicReceiverTest
         _channel
             .Verify(x => x.BasicAckAsync(
                 123, 
-                It.IsAny<bool>(), 
+                false, 
                 It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -510,7 +510,7 @@ public class BasicReceiverTest
         _channel
             .Verify(x => x.BasicAckAsync(
                 123, 
-                It.IsAny<bool>(), 
+                false, 
                 It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -543,7 +543,7 @@ public class BasicReceiverTest
         _channel
             .Verify(x => x.BasicNackAsync(
                 123, 
-                It.IsAny<bool>(), 
+                false, 
                 true,
                 It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -577,7 +577,7 @@ public class BasicReceiverTest
         _channel
             .Verify(x => x.BasicNackAsync(
                 123, 
-                It.IsAny<bool>(), 
+                false, 
                 true,
                 It.IsAny<CancellationToken>()), Times.Once);
     }
