@@ -8,5 +8,7 @@
     &lt;TestId&gt;xUnit::BAD25595-3554-4DC5-AFE0-74F798817787::net9.0::Core.Test.Controllers.BasicSenderTest&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::BAD25595-3554-4DC5-AFE0-74F798817787::net9.0::Core.Test.Controllers.BasicReceiverTest.BasicReceiver_ShouldCreateChannel_OnConstruct&lt;/TestId&gt;&#xD;
     &lt;TestId&gt;xUnit::BAD25595-3554-4DC5-AFE0-74F798817787::net9.0::Core.Test.Controllers.BasicReceiverTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::BAD25595-3554-4DC5-AFE0-74F798817787::net9.0::Core.Test.Extensions.BuilderExtensionsTest&lt;/TestId&gt;&#xD;
+    &lt;TestId&gt;xUnit::BAD25595-3554-4DC5-AFE0-74F798817787::net9.0::Core.Test.Services.NijntjeHostedServiceTest&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

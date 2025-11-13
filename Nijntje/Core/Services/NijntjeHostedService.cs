@@ -1,0 +1,18 @@
+using Core.Controllers;
+using Microsoft.Extensions.Hosting;
+
+namespace Core.Services;
+
+public class NijntjeHostedService(IBasicReceiver receiver, INijntjeRouter router) : IHostedService
+{
+    public async Task StartAsync(CancellationToken cancellationToken)
+    {
+        await receiver.SetupQueueAsync(router.Topics);
+        await receiver.StartReceivingAsync(router.Route);
+    }
+
+    public async Task StopAsync(CancellationToken cancellationToken)
+    {
+        await receiver.DisposeAsync();
+    }
+}
