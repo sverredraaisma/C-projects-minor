@@ -1,19 +1,20 @@
 ﻿using Core.Config;
-using Core.Controllers;
-using Core.Models;
+using Core.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
-INijntjeOptions options = new NijntjeOptions
+
+var builder = Host.CreateDefaultBuilder(args);
+
+builder.AddNijntje(new NijntjeOptions
 {
-    ExchangeName = "MVM.Eventbus",
-};
+    ExchangeName = "MVM.Eventbus"
+});
 
-await using INijntjeContext context = new NijntjeContext(options);
-string topic = "MVM.BasicSenderDemo.WorldGreeted";
-string body = "{\"Greeting\": \"Hello, World\"}";
-EventMessage message = new EventMessage(topic, body);
+builder.ConfigureServices(s => s.AddSingleton<Sender.Sender>());
 
-await using IBasicSender sender = new BasicSender(context);
-    
-await sender.SendAsync(message);
+var app = builder.Build();
 
-Console.WriteLine("Event has been sent.");
+var sender = ActivatorUtilities.CreateInstance<Sender.Sender>(app.Services);
+
+sender.Send();
