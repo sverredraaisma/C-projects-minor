@@ -1,3 +1,3 @@
 namespace Core.Models;
 
-public record EventMessage(string Topic, string Body);
+internal record EventMessage(string Topic, string Body);
