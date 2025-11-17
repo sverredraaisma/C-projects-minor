@@ -8,7 +8,7 @@ using RabbitMQ.Client.Events;
 
 namespace Core.Controllers;
 
-public class BasicReceiver(INijntjeContext context, ILogger<BasicReceiver> _logger) : IBasicReceiver
+internal class BasicReceiver(INijntjeContext context, ILogger<BasicReceiver> _logger) : IBasicReceiver
 {
     private readonly IChannel _channel = context.CreateChannel();
     private readonly Lock _lock = new();

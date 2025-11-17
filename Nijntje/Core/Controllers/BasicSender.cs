@@ -5,7 +5,7 @@ using RabbitMQ.Client;
 
 namespace Core.Controllers;
 
-public class BasicSender(INijntjeContext context) : IBasicSender
+internal class BasicSender(INijntjeContext context) : IBasicSender
 {
     private readonly IChannel _channel = context.CreateChannel();
     

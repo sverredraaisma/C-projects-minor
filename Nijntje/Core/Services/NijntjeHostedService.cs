@@ -3,7 +3,7 @@ using Microsoft.Extensions.Hosting;
 
 namespace Core.Services;
 
-public class NijntjeHostedService(IBasicReceiver receiver, INijntjeRouter router) : IHostedService
+internal class NijntjeHostedService(IBasicReceiver receiver, INijntjeRouter router) : IHostedService
 {
     public async Task StartAsync(CancellationToken cancellationToken)
     {
