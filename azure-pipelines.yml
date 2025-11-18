@@ -1,0 +1,57 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - Nijntje/Nijntje.Core/*
+
+pool:
+  vmImage: ubuntu-latest
+
+
+variables:
+  buildConfig: Release
+  solutionPath: Nijntje
+  projectPath: $(solutionPath)/Nijntje.Core
+
+steps:
+  - task: DotNetCoreCLI@2
+    displayName: '🔍 Restore'
+    inputs:
+      command: 'restore'
+      projects: '$(solutionPath)/**/*.csproj'
+      feedsToUse: 'select'
+  - task: DotNetCoreCLI@2
+    displayName: '🏗️ build'
+    inputs:
+      command: 'build'
+      projects: '$(solutionPath)/**/*.csproj'
+      arguments: '-c $(buildConfig)'
+  - task: DotNetCoreCLI@2
+    displayName: '🧪 Test'
+    inputs:
+      command: 'test'
+      projects: '$(solutionPath)/**/*.Test.csproj'
+      arguments: '-c $(buildConfig) --no-build'
+  - task: DotNetCoreCLI@2
+    displayName: '📦 pack'
+    inputs:
+      command: 'pack'
+      packagesToPack: '$(projectPath)/**/*.csproj'
+      nobuild: true
+      versioningScheme: 'off'
+  - task: NuGetCommand@2
+    displayName: '📢 push'
+    inputs:
+      command: 'push'
+      packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg;!$(Build.ArtifactStagingDirectory)/**/*.symbols.nupkg'
+      nuGetFeedType: 'internal'
+      publishVstsFeed: 'bbfeae01-add4-4bd6-a36a-62cf104b40d5'
+      allowPackageConflicts: true
+  
