@@ -1,4 +1,4 @@
-using Core.Models;
+using Nijntje.Core.Models;
 
 namespace Reciever;
 

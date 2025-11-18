@@ -1,4 +1,4 @@
-using Core.Attributes;
+using Nijntje.Core.Attributes;
 
 namespace Reciever;
 

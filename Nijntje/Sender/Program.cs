@@ -1,5 +1,5 @@
-﻿using Core.Config;
-using Core.Builder;
+﻿using Nijntje.Core.Config;
+using Nijntje.Core.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 

@@ -1,4 +1,4 @@
-using Core.Services;
+using Nijntje.Core.Services;
 using Reciever;
 
 namespace Sender;
