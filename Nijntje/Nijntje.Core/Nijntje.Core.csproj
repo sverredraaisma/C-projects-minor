@@ -8,6 +8,7 @@
         <Title>Nijntje</Title>
         <Authors>Sverre Draaisma</Authors>
         <Description>RabbitMQ library</Description>
+        <Version>1.1.0</Version>
     </PropertyGroup>
 
     <ItemGroup>
