@@ -46,12 +46,10 @@ steps:
       packagesToPack: '$(projectPath)/**/*.csproj'
       nobuild: true
       versioningScheme: 'off'
-  - task: NuGetCommand@2
+  - task: DotNetCoreCLI@2
     displayName: '📢 push'
     inputs:
       command: 'push'
-      packagesToPush: '$(Build.ArtifactStagingDirectory)/**/*.nupkg;!$(Build.ArtifactStagingDirectory)/**/*.symbols.nupkg'
+      packagesToPush: '$(Build.ArtifactStagingDirectory)/*.nupkg'
       nuGetFeedType: 'internal'
       publishVstsFeed: 'bbfeae01-add4-4bd6-a36a-62cf104b40d5'
-      allowPackageConflicts: true
-  
