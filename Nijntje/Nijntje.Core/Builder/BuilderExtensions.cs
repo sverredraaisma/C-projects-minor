@@ -10,22 +10,7 @@ public static class BuilderExtensions
 {
     public static void AddNijntje(this IHostBuilder builder, INijntjeOptions options)
     {
-        builder.ConfigureServices((_, services) =>
-        {
-            services.AddSingleton(options);
-            services.AddSingleton<INijntjeContext, NijntjeContext>();
-            services.AddTransient<IBasicReceiver, BasicReceiver>();
-            services.AddHostedService<NijntjeHostedService>();
-
-            services.AddTransient<INijntjePublisher, NijntjePublisher>();
-
-            services.AddTransient<ITypeFinder, TypeFinder>();
-            services.AddTransient<IRuntimeBuilder, RuntimeBuilder>();
-            services.AddTransient<INijntjeRouter>(sp =>
-                sp.GetRequiredService<IRuntimeBuilder>()
-                    .DiscoverAndRegisterAllEventListeners()
-                    .Build());
-        });
+        builder.ConfigureServices((_, services) => services.AddNijntje(options));
     }
     
     public static void AddNijntje(this IHostBuilder builder)
@@ -44,5 +29,22 @@ public static class BuilderExtensions
         if (success) options.Port = port;
         
         AddNijntje(builder, options);
+    }
+    
+    internal static void AddNijntje(this IServiceCollection services, INijntjeOptions options)
+    {
+        services.AddSingleton(options);
+        services.AddSingleton<INijntjeContext, NijntjeContext>();
+        services.AddTransient<IBasicReceiver, BasicReceiver>();
+        services.AddHostedService<NijntjeHostedService>();
+
+        services.AddTransient<INijntjePublisher, NijntjePublisher>();
+
+        services.AddTransient<ITypeFinder, TypeFinder>();
+        services.AddTransient<IRuntimeBuilder, RuntimeBuilder>();
+        services.AddTransient<INijntjeRouter>(sp =>
+            sp.GetRequiredService<IRuntimeBuilder>()
+                .DiscoverAndRegisterAllEventListeners()
+                .Build());
     }
 }

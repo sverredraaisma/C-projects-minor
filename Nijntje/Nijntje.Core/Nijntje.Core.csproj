@@ -8,7 +8,7 @@
         <Title>Nijntje</Title>
         <Authors>Sverre Draaisma</Authors>
         <Description>RabbitMQ library</Description>
-        <Version>1.1.0</Version>
+        <Version>1.1.1</Version>
     </PropertyGroup>
 
     <ItemGroup>
@@ -20,6 +20,7 @@
 
     <ItemGroup>
         <InternalsVisibleTo Include="Nijntje.Core.Test" />
+        <InternalsVisibleTo Include="Nijntje.Core.Integration.Test" />
         <InternalsVisibleTo Include="DynamicProxyGenAssembly2"/>
     </ItemGroup>
 
