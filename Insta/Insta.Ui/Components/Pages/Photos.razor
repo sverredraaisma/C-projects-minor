@@ -1,14 +1,22 @@
 @page "/Photos"
+@using Insta.Ui.Components.Models
 @rendermode InteractiveServer
 <h3>Photos</h3>
 
-@foreach (var photo in _photos)
-{
-    <div>
-        <p>@photo.Title</p>
-        <p>@photo.Description</p>
-        <img alt="@photo.Title" src="data:image/png;base64,@Convert.ToBase64String(photo.PhotoData)"/>
-        <button @onclick="() => DeletePhotoAsync(photo.Id)">Delete</button>
-        <button @onclick="() => EditPhotoAsync(photo.Id)">Edit</button>/
-    </div>
-}
+<MudGrid>
+    @foreach (var photo in _photos)
+    {
+        <MudItem xs="4">
+            <PhotoCard Photo="@photo">
+                <CardActions>
+                    <MudButtonGroup Color="Color.Primary" Variant="Variant.Outlined" OverrideStyles="@(false)">
+                        <MudButton @onclick="() => DeletePhotoAsync(photo.Id)" Variant="Variant.Filled"
+                                   StartIcon="@Icons.Material.Filled.Delete" Color="Color.Error">Delete</MudButton>
+                        <MudButton @onclick="() => EditPhoto(photo.Id)" Variant="Variant.Filled"
+                                   StartIcon="@Icons.Material.Filled.Save" Color="Color.Info">Edit</MudButton>
+                    </MudButtonGroup>
+                </CardActions>
+            </PhotoCard>
+        </MudItem>
+    }
+</MudGrid>

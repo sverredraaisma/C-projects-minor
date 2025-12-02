@@ -1,46 +1,47 @@
 @page "/PhotoForm"
 @page "/PhotoForm/{photoToEditId:guid}"
 @using Blazored.FluentValidation
+@using Insta.Ui.Components.Models
 @rendermode InteractiveServer
-<h3>PhotoForm</h3>
-
 <EditForm Model="_newPhoto" OnValidSubmit="ValidSubmitAsync">
     <FluentValidationValidator/>
-    <ul>
-        <li>
-            <ValidationMessage For="() => _newPhoto.Title"/>
-            <label>
-                Title
-                <InputText @bind-Value="_newPhoto.Title"/>
-            </label>
-        </li>
-        <li>
-            <ValidationMessage For="() => _newPhoto.Description"/>
-            <label>
-                Description
-                <InputText @bind-Value="_newPhoto.Description"/>
-            </label>
-        </li>
-        <li>
-            <ValidationMessage For="() => _newPhoto.PhotoData"/>
-            <label>
-                Photo
-                <InputFile OnChange="HandleUploadAsync"/>
-            </label>
-            @if (_selectedPhotoData != null)
-            {
-                <img src="data:image/png;base64,@Convert.ToBase64String(_selectedPhotoData)"/>
-            }
-        </li>
-        <li>
-            @if (PhotoToEditId != null)
-            {
-                <button type="submit">Edit Photo</button>
-            }
-            else
-            {
-                <button type="submit">Add Photo</button>
-            }
-        </li>
-    </ul>
+    <MudGrid>
+        <MudItem xs="6">
+            <MudText Typo="Typo.h2">Upload/Edit Photo</MudText>
+            <MudCard>
+                <MudCardContent>
+                    <MudTextField Label="Title" HelperText="Max 25 characters" Variant="Variant.Filled"
+                                  For="@(() => _newPhoto.Title)" @bind-Value="@_newPhoto.Title"/>
+                    <MudTextField Label="Description" HelperText="Max 256 characters" Variant="Variant.Filled"
+                                  For="@(() => _newPhoto.Description)" @bind-Value="@_newPhoto.Description"/>
+                    <MudFileUpload T="IBrowserFile" FilesChanged="HandleUploadAsync">
+                        <ActivatorContent>
+                            <MudButton Variant="Variant.Filled"
+                                       Color="Color.Primary"
+                                       StartIcon="@Icons.Material.Filled.CloudUpload">
+                                Select Photo
+                            </MudButton>
+                        </ActivatorContent>
+                    </MudFileUpload>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+        <MudItem xs="6">
+            <MudText Typo="Typo.h2">
+                Preview
+            </MudText>
+            <PhotoCard Photo="_newPhoto">
+                <CardActions>
+                    @if (PhotoToEditId != null)
+                    {
+                        <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="ml-auto">Update</MudButton>
+                    }
+                    else
+                    {
+                        <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled" Color="Color.Primary" Class="ml-auto">Add</MudButton>
+                    }
+                </CardActions>
+            </PhotoCard>
+        </MudItem>
+    </MudGrid>
 </EditForm>

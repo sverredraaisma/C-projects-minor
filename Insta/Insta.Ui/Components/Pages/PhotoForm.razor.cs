@@ -8,7 +8,8 @@ namespace Insta.Ui.Components.Pages;
 public partial class PhotoForm : ComponentBase
 {
     [Inject] public IPhotoDal Dal { get; set; } = null!;
-    private Photo _newPhoto = new();
+    [Inject] public NavigationManager NavigationManager { get; set; } = null!;
+    private Photo _newPhoto = new(){Id = Guid.NewGuid()};
     private Byte[]? _selectedPhotoData;
     
     [Parameter]
@@ -32,18 +33,13 @@ public partial class PhotoForm : ComponentBase
     private async Task ValidSubmitAsync()
     {
         await Dal.SavePhotoAsync(_newPhoto);
-        _newPhoto = new Photo
-        {
-            Id = Guid.NewGuid()
-        };
-        PhotoToEditId = null;
-        _selectedPhotoData = null;
-        StateHasChanged();
+        NavigationManager.NavigateTo("/Photos");
     }
 
-    private async Task HandleUploadAsync(InputFileChangeEventArgs e)
+    private async Task HandleUploadAsync(IBrowserFile? e)
     {
-        await using var stream = e.File.OpenReadStream(int.MaxValue);
+        if (e == null) return;
+        await using var stream = e.OpenReadStream(int.MaxValue);
         await using var ms = new MemoryStream();
         await stream.CopyToAsync(ms);
         _newPhoto.PhotoData = ms.ToArray();

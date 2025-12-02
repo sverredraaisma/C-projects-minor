@@ -21,7 +21,7 @@ public partial class Photos : ComponentBase
         await Dal.DeletePhotoAsync(id);
     }
 
-    private async Task EditPhotoAsync(Guid id)
+    private void EditPhoto(Guid id)
     {
         NavigationManager.NavigateTo("/PhotoForm/" + id);
     }

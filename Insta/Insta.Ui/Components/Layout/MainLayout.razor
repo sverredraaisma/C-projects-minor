@@ -1,19 +1,20 @@
 ﻿@inherits LayoutComponentBase
 
-<div class="page">
-    <div class="sidebar">
+<MudThemeProvider IsDarkMode="@(true)"/>
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<div>
+    <MudDrawer Open="@(true)" Elevation="0" Variant="@DrawerVariant.Persistent">
+        <MudDrawerHeader>
+            <MudText Typo="Typo.h6">Insta</MudText>
+        </MudDrawerHeader>
         <NavMenu/>
-    </div>
-
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
-
-        <article class="content px-4">
-            @Body
-        </article>
-    </main>
+    </MudDrawer>
+    <MudContainer MaxWidth="MaxWidth.Medium">
+        @Body
+    </MudContainer>
 </div>
 
 <div id="blazor-error-ui" data-nosnippet>

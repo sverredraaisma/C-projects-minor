@@ -1,0 +1,24 @@
+@using Insta.Ui.Models
+@if (Photo != null)
+{
+    <MudCard Class="mud-width-full">
+        <MudCardMedia Image="@("data:image/png;base64," + Convert.ToBase64String(Photo.PhotoData))" Height="200"/>
+        <MudCardHeader>
+            <MudText Typo="Typo.h3">
+                @Photo.Title
+            </MudText>
+        </MudCardHeader>
+        <MudCardContent>
+            <MudText Typo="Typo.body1">
+                @Photo.Description
+            </MudText>
+        </MudCardContent>
+        <MudCardActions>
+            @CardActions
+        </MudCardActions>
+    </MudCard>
+}
+@code {
+    [Parameter] public Photo? Photo { get; set; }
+    [Parameter] public RenderFragment CardActions { get; set; } = null!;
+}
