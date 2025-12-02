@@ -11,10 +11,31 @@ public partial class PhotoForm : ComponentBase
     private Photo _newPhoto = new();
     private Byte[]? _selectedPhotoData;
     
+    [Parameter]
+    public Guid? PhotoToEditId { get; set; }
+    
+    protected override async Task OnParametersSetAsync()
+    {
+        if (PhotoToEditId is null) return;
+        var editPhoto = await Dal.GetPhotoAsync(PhotoToEditId.Value);
+        if (editPhoto == null)
+        {
+            PhotoToEditId = null;
+            return;
+        }
+        
+        _newPhoto = editPhoto;
+        _selectedPhotoData = editPhoto.PhotoData;
+        StateHasChanged();
+    }
+    
     private async Task ValidSubmitAsync()
     {
         await Dal.SavePhotoAsync(_newPhoto);
         _newPhoto = new Photo();
+        PhotoToEditId = null;
+        _selectedPhotoData = null;
+        StateHasChanged();
     }
 
     private async Task HandleUploadAsync(InputFileChangeEventArgs e)

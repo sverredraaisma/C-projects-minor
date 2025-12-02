@@ -1,4 +1,5 @@
 @page "/PhotoForm"
+@page "/PhotoForm/{photoToEditId:guid}"
 @using Blazored.FluentValidation
 @rendermode InteractiveServer
 <h3>PhotoForm</h3>
@@ -32,7 +33,14 @@
             }
         </li>
         <li>
-            <button type="submit">Submit</button>
+            @if (PhotoToEditId != null)
+            {
+                <button type="submit">Edit Photo</button>
+            }
+            else
+            {
+                <button type="submit">Add Photo</button>
+            }
         </li>
     </ul>
 </EditForm>
