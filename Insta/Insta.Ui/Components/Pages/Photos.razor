@@ -1,0 +1,11 @@
+@page "/Photos"
+<h3>Photos</h3>
+
+@foreach (var photo in _photos)
+{
+    <div>
+        <p>@photo.Title</p>
+        <p>@photo.Description</p>
+        <img src="data:image/png;base64,@Convert.ToBase64String(photo.PhotoData)"/>
+    </div>
+}
