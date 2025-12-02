@@ -1,4 +1,4 @@
-using Insta.Ui.Models;
+using Insta.Ui.Shared.Models;
 
 namespace Insta.Ui.Dals;
 

@@ -1,4 +1,4 @@
-namespace Insta.Ui.Models;
+namespace Insta.Ui.Shared.Models;
 
 public class Photo
 {

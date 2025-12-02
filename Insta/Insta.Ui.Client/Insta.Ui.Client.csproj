@@ -18,4 +18,8 @@
       <_ContentIncludedByDefault Remove="wwwroot\sample-data\weather.json" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Insta.Ui.Shared\Insta.Ui.Shared.csproj" />
+    </ItemGroup>
+
 </Project>

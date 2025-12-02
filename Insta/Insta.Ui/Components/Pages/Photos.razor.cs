@@ -1,5 +1,5 @@
 using Insta.Ui.Dals;
-using Insta.Ui.Models;
+using Insta.Ui.Shared.Models;
 using Microsoft.AspNetCore.Components;
 
 namespace Insta.Ui.Components.Pages;
