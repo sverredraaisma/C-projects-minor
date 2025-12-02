@@ -5,14 +5,15 @@ using Microsoft.AspNetCore.Components.Forms;
 
 namespace Insta.Ui.Components.Pages;
 
-public partial class PhotoForm(IPhotoDal dal) : ComponentBase
+public partial class PhotoForm : ComponentBase
 {
+    [Inject] public IPhotoDal Dal { get; set; } = null!;
     private Photo _newPhoto = new();
     private Byte[]? _selectedPhotoData;
     
-    private void ValidSubmit()
+    private async Task ValidSubmitAsync()
     {
-        dal.Photos.Add(_newPhoto);
+        await Dal.SavePhotoAsync(_newPhoto);
         _newPhoto = new Photo();
     }
 

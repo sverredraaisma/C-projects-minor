@@ -4,7 +4,13 @@ using Microsoft.AspNetCore.Components;
 
 namespace Insta.Ui.Components.Pages;
 
-public partial class Photos(IPhotoDal photoDal) : ComponentBase
+public partial class Photos : ComponentBase
 {
-    private List<Photo> _photos = photoDal.Photos;
+    [Inject] public IPhotoDal Dal { get; set; } = null!;
+    private List<Photo> _photos = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _photos = (await Dal.GetPhotosAsync()).ToList();
+    }
 }
