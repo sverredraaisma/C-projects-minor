@@ -32,7 +32,10 @@ public partial class PhotoForm : ComponentBase
     private async Task ValidSubmitAsync()
     {
         await Dal.SavePhotoAsync(_newPhoto);
-        _newPhoto = new Photo();
+        _newPhoto = new Photo
+        {
+            Id = Guid.NewGuid()
+        };
         PhotoToEditId = null;
         _selectedPhotoData = null;
         StateHasChanged();
