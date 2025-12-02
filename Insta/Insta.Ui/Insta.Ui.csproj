@@ -10,11 +10,16 @@
     <ItemGroup>
       <PackageReference Include="Blazored.FluentValidation" Version="2.2.0" />
       <PackageReference Include="FluentValidation" Version="12.1.0" />
+      <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.0" />
       <PackageReference Include="MudBlazor" Version="8.15.0" />
     </ItemGroup>
 
     <ItemGroup>
       <Folder Include="wwwroot\lib\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\Insta.Ui.Client\Insta.Ui.Client.csproj" />
     </ItemGroup>
 
 </Project>
