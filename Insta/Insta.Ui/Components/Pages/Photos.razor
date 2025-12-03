@@ -7,16 +7,18 @@
     @foreach (var photo in _photos)
     {
         <MudItem xs="4">
-            <PhotoCard Photo="@photo">
-                <CardActions>
-                    <MudButtonGroup Color="Color.Primary" Variant="Variant.Outlined" OverrideStyles="@(false)">
-                        <MudButton @onclick="() => DeletePhotoAsync(photo.Id)" Variant="Variant.Filled"
-                                   StartIcon="@Icons.Material.Filled.Delete" Color="Color.Error">Delete</MudButton>
-                        <MudButton @onclick="() => EditPhoto(photo.Id)" Variant="Variant.Filled"
-                                   StartIcon="@Icons.Material.Filled.Save" Color="Color.Info">Edit</MudButton>
-                    </MudButtonGroup>
-                </CardActions>
-            </PhotoCard>
+            <MudLink Href="@($"/Photo/{photo.Id}")">
+                <PhotoCard Photo="@photo">
+                    <CardActions>
+                        <MudButtonGroup Color="Color.Primary" Variant="Variant.Outlined" OverrideStyles="@(false)">
+                            <MudButton @onclick="() => DeletePhotoAsync(photo.Id)" Variant="Variant.Filled"
+                                       StartIcon="@Icons.Material.Filled.Delete" Color="Color.Error">Delete</MudButton>
+                            <MudButton @onclick="() => EditPhoto(photo.Id)" Variant="Variant.Filled"
+                                       StartIcon="@Icons.Material.Filled.Save" Color="Color.Info">Edit</MudButton>
+                        </MudButtonGroup>
+                    </CardActions>
+                </PhotoCard>
+            </MudLink>
         </MudItem>
     }
 </MudGrid>

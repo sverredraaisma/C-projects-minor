@@ -1,0 +1,16 @@
+@page "/Photo/{PhotoId:guid}"
+@using Insta.Ui.Client.Components
+@using Insta.Ui.Components.Models
+<h3>Photo Details</h3>
+
+<MudContainer>
+    @if (_photo != null)
+    {
+        <PhotoCard Photo="_photo"/>
+        <Comments PhotoId="_photo.Id" @rendermode="InteractiveWebAssembly"/>
+    }
+    else
+    {
+        <p><em>Loading...</em></p>
+    }
+</MudContainer>

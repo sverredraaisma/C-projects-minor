@@ -1,0 +1,12 @@
+@using Insta.Ui.Shared.Models
+
+<MudCard>
+    <MudCardContent>
+        <MudText Typo="Typo.subtitle2">@Comment?.Author</MudText>
+        <MudText Typo="Typo.body1">@Comment?.Text</MudText>
+    </MudCardContent>
+</MudCard>
+
+@code {
+    [Parameter] public Comment? Comment { get; set; }
+}

@@ -1,0 +1,83 @@
+@using Insta.Ui.Client.Models
+@using Insta.Ui.Shared.Dals
+@using Insta.Ui.Shared.Models
+
+<MudText Typo="Typo.h3">Comments</MudText>
+
+@if (PhotoId is not null)
+{
+    <MudPaper Class="pa-4 mb-4">
+        <MudForm>
+            <MudTextField @bind-Value="_newComment.Author"
+                          Label="Your Name"
+                          Variant="Variant.Outlined"
+                          Required="true"
+                          Class="mb-3"/>
+            <MudTextField @bind-Value="_newComment.Text"
+                          Label="Add a comment"
+                          Variant="Variant.Outlined"
+                          Lines="3"
+                          Required="true"
+                          Class="mb-3"/>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       OnClick="HandleSubmitCommentAsync"
+                       Disabled="_isSubmitting"
+                       StartIcon="@Icons.Material.Filled.Send">
+                Post Comment
+            </MudButton>
+        </MudForm>
+    </MudPaper>
+
+    <MudText Typo="Typo.h6" Class="mb-3">All Comments (@(PhotoComments?.Count ?? 0))</MudText>
+
+    @if (PhotoComments != null && PhotoComments.Any())
+    {
+        <MudStack Spacing="2">
+            @foreach (var comment in PhotoComments)
+            {
+                <CommentCard Comment="@comment"/>
+            }
+        </MudStack>
+    }
+    else
+    {
+        <MudText Typo="Typo.body2" Color="Color.Secondary">No comments yet. Be the first to comment!</MudText>
+    }
+}
+
+@code {
+    [Inject] public ICommentDal CommentDal { get; set; } = null!;
+    [Parameter] public Guid? PhotoId { get; set; }
+    [PersistentState] public List<Comment>? PhotoComments { get; set; }
+
+    private Comment _newComment = new(){Id = Guid.NewGuid()};
+    private bool _isSubmitting;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (PhotoId is null) return;
+        _newComment.PhotoId = PhotoId.Value;
+        PhotoComments ??= (await CommentDal.GetCommentsPhotoAsync(PhotoId.Value)).ToList();
+    }
+
+    private async Task HandleSubmitCommentAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_newComment.Text) || string.IsNullOrWhiteSpace(_newComment.Author))
+            return;
+
+        _isSubmitting = true;
+
+        await CommentDal.SaveCommentAsync(_newComment);
+        PhotoComments!.Add(_newComment);
+
+        // Reset form
+        _newComment = new Comment
+        {
+            Id = Guid.NewGuid(),
+            PhotoId = PhotoId!.Value
+        };
+
+        _isSubmitting = false;
+    }
+}

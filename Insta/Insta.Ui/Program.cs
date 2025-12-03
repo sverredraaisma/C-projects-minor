@@ -1,5 +1,6 @@
 using Insta.Ui.Dals;
 using Insta.Ui.Components;
+using Insta.Ui.Shared.Dals;
 using MudBlazor.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,7 @@ builder.Services.AddRazorComponents()
 builder.Services.AddMudServices();
 
 builder.Services.AddSingleton<IPhotoDal, PhotoDal>();
+builder.Services.AddSingleton<ICommentDal, CommentDal>();
 
 var app = builder.Build();
 

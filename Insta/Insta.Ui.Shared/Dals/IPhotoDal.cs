@@ -1,6 +1,6 @@
 using Insta.Ui.Shared.Models;
 
-namespace Insta.Ui.Dals;
+namespace Insta.Ui.Shared.Dals;
 
 public interface IPhotoDal
 {

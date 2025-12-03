@@ -1,10 +1,11 @@
+using Insta.Ui.Shared.Dals;
 using Insta.Ui.Shared.Models;
 
 namespace Insta.Ui.Dals;
 
 public class PhotoDal : IPhotoDal
 {
-    private List<Photo> Photos { get; set; } = [];
+    private List<Photo> Photos { get; } = [];
     public Task<IEnumerable<Photo>> GetPhotosAsync()
     {
         return Task.FromResult(Photos.AsEnumerable());
