@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="Insta.Backend/Insta.Backend.csproj" />
+  <Project Path="Insta.DTO/Insta.DTO.csproj" />
   <Project Path="Insta.Ui.Client/Insta.Ui.Client.csproj" />
   <Project Path="Insta.Ui.Shared/Insta.Ui.Shared.csproj" />
   <Project Path="Insta.Ui/Insta.Ui.csproj" />

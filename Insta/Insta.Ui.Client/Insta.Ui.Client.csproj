@@ -20,6 +20,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <ProjectReference Include="..\Insta.DTO\Insta.DTO.csproj" />
       <ProjectReference Include="..\Insta.Ui.Shared\Insta.Ui.Shared.csproj" />
     </ItemGroup>
 
