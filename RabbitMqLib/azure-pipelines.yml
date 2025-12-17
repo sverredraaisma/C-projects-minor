@@ -36,7 +36,7 @@ steps:
       arguments: '-c $(buildConfig) --no-build'
   - task: DotNetCoreCLI@2
     displayName: '📦 pack'
-      inputs:
+    inputs:
       command: 'pack'
       packagesToPack: '$(projectPath)/**/*.csproj'
       nobuild: true
