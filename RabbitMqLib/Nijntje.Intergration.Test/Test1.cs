@@ -20,8 +20,8 @@ public sealed class Test1
 {
     private static RabbitMqContainer _rabbitMqContainer;
 
-    [ClassInitialize]
-    public static async Task Setup(TestContext context)
+    [TestMethod]
+    public async Task SendAsync_SendsMessageToRabbitMQ()
     {
         _rabbitMqContainer = new RabbitMqBuilder()
             .WithImage("rabbitmq:3.13-management")   // of 3.12, 3.11
@@ -31,17 +31,8 @@ public sealed class Test1
             .Build();
 
         await _rabbitMqContainer.StartAsync();
-    }
 
-    [ClassCleanup]
-    public static async Task Teardown()
-    {
-        await _rabbitMqContainer.DisposeAsync();
-    }
-
-    [TestMethod]
-    public async Task SendAsync_SendsMessageToRabbitMQ()
-    {
+        
         // Arrange
         var options = new NijntjeOptions();
         var context = new NijntjeContext(options);
@@ -58,6 +49,8 @@ public sealed class Test1
 
         Assert.IsNotNull(result);
         Assert.Equals("Hello!", Encoding.Unicode.GetString(result.Body.ToArray()));
+        
+        await _rabbitMqContainer.DisposeAsync();
     }
 }
 
