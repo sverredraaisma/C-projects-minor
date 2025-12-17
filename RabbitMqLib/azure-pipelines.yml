@@ -10,7 +10,7 @@ variables:
   buildConfig: Release
   solutionPath: RabbitMqLib 
   projectPath: $(solutionPath)/Nijntje
-  Version: 1.2.0
+  Version: 2.0.0
 
 pool:
   vmImage: 'ubuntu-22.04'
