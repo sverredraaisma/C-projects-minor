@@ -1,0 +1,51 @@
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - RabbitMqLib/*
+
+variables:
+  buildConfig: Release
+  solutionPath: RabbitMqLib 
+  projectPath: $(solutionPath)/Nijntje
+  Version: 1.2.0
+
+pool:
+  vmImage: 'ubuntu-22.04'
+
+steps:
+  - task: DotNetCoreCLI@2
+    displayName: '🔍 Restore'
+    inputs:
+      command: 'restore'
+      projects: '$(solutionPath)/**/*.csproj'
+      feedsToUse: 'select'
+  - task: DotNetCoreCLI@2
+    displayName: '🏗️ build'
+    inputs:
+      command: 'build'
+      projects: '$(solutionPath)/**/*.csproj'
+      arguments: '-c $(buildConfig)'
+  - task: DotNetCoreCLI@2
+    displayName: '🧪 Test'
+    inputs:
+      command: 'test'
+      projects: '$(solutionPath)/**/*.Test.csproj'
+      arguments: '-c $(buildConfig) --no-build'
+  - task: DotNetCoreCLI@2
+    displayName: '📦 pack'
+      inputs:
+      command: 'pack'
+      packagesToPack: '$(projectPath)/**/*.csproj'
+      nobuild: true
+      versioningScheme: byEnvVar
+      versionEnvVar: 'Version'
+  - task: DotNetCoreCLI@2
+    displayName: '📢 push'
+    inputs:
+      command: 'push'
+      packagesToPush: '$(Build.ArtifactStagingDirectory)/*.nupkg'
+      nuGetFeedType: 'internal'
+      publishVstsFeed: 'bbfeae01-add4-4bd6-a36a-62cf104b40d5'
