@@ -11,6 +11,7 @@ public class NijntjeOptions: INijntjeOptions
 
     public string ExchangeName { get; set; }
     public string QueueName { get; set; }
+    public bool Durable { get; set; } = true;
     
     public IConnectionFactory CreateFactory()
     {
@@ -19,6 +20,19 @@ public class NijntjeOptions: INijntjeOptions
             Port = Port,
             UserName = UserName,
             Password = Password 
+        };
+    }
+
+    public static NijntjeOptions GetFromEnvironment()
+    {
+        return new NijntjeOptions
+        {
+            ExchangeName = Environment.GetEnvironmentVariable("Nijntje_ExchangeName") ?? "MVM.DefaultExchange",
+            QueueName    = Environment.GetEnvironmentVariable("Nijntje_QueueName") ?? "MVM.DefaultQueue",
+            HostName     = Environment.GetEnvironmentVariable("Nijntje_HostName") ?? "localhost",
+            Port         = int.TryParse(Environment.GetEnvironmentVariable("Nijntje_Port"), out var port) ? port : 5672,
+            UserName     = Environment.GetEnvironmentVariable("Nijntje_UserName") ?? "admin",
+            Password     = Environment.GetEnvironmentVariable("Nijntje_Password") ?? "admin"
         };
     }
 }

@@ -12,6 +12,7 @@ public class NijntjeContext : INijntjeContext
     private IConnection? _connection;
     public string ExchangeName { get; }
     public string QueueName { get; }
+    public bool Durable => _options.Durable;
     private readonly Lock _lock = new ();
     public IConnection Connection {
         get
@@ -48,7 +49,7 @@ public class NijntjeContext : INijntjeContext
         
         var channel = Connection.CreateChannelAsync().Result;
         _logger.LogInformation("Channel created");
-        channel.ExchangeDeclareAsync(exchange: ExchangeName, type: ExchangeType.Topic, durable: true);        
+        channel.ExchangeDeclareAsync(exchange: ExchangeName, type: ExchangeType.Topic, durable: _options.Durable);        
         return channel;
     }
     

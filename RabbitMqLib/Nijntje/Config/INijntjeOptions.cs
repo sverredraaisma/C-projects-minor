@@ -11,6 +11,7 @@ public interface INijntjeOptions
     
     string ExchangeName {get; set; }
     string QueueName {get; set; }
+    bool Durable { get; set; }
     
     IConnectionFactory CreateFactory();
 }

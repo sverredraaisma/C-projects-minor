@@ -18,6 +18,8 @@ public class BasicReceiver(INijntjeContext context) : IBasicReceiver
 
     public async Task SetupQueueAsync(IEnumerable<string> topics)
     {
+        topics = topics.ToList();
+        
         if (!topics.Any())
         {
             _logger.LogWarning("No topics provided");
@@ -25,19 +27,20 @@ public class BasicReceiver(INijntjeContext context) : IBasicReceiver
         
         var queueConfig = await _channel.QueueDeclareAsync(
             queue: context.QueueName,
-            durable: true,
+            durable: context.Durable,
             exclusive: false,
             autoDelete: false,
             arguments: null);
 
-        foreach (var topic in topics)
-        {
-            _channel.QueueBindAsync(
-                queue: queueConfig,
-                exchange: context.ExchangeName,
-                routingKey: topic
-            );
-        }
+        var bindings = 
+            topics.Select(
+                topic => _channel.QueueBindAsync(
+                    queue: queueConfig, 
+                    exchange: context.ExchangeName, 
+                    routingKey: topic
+                ));
+
+        await Task.WhenAll(bindings);
     }
 
     public async Task StartReceivingAsync(Action<EventMessage> handler)

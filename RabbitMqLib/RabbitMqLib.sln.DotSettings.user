@@ -4,10 +4,10 @@
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AIChannelExtensions_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2025_002E1_003Fresharper_002Dhost_003FSourcesCache_003F83286ffc22dacdcfc94879715cd319e630f0c24d150a4bdf7bfc56ca43915_003FIChannelExtensions_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	<s:String x:Key="/Default/CodeInspection/ExcludedFiles/FilesAndFoldersToSkip2/=7020124F_002D9FFC_002D4AC3_002D8F3D_002DAAB8E0240759_002Ff_003AIConnectionFactory_002Ecs_002Fl_003A_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003F_002E_002E_003FAppData_003FRoaming_003FJetBrains_003FRider2025_002E1_003Fresharper_002Dhost_003FSourcesCache_003Fb40366996ede21e539cf8aeca8b21e5dcba304e12fd90a29a4ed969f6feb46d_003FIConnectionFactory_002Ecs/@EntryIndexedValue">ForceIncluded</s:String>
 	
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=5687061e_002D01d3_002D4c2b_002D944e_002Dc67457b8a4cb/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from &amp;lt;Nijntje.Test&amp;gt;" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=5687061e_002D01d3_002D4c2b_002D944e_002Dc67457b8a4cb/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from &amp;lt;Nijntje.Test&amp;gt;" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Project Location="C:\Users\luuks\SoftwareProjects\RiderProjects\minor2025\W08D35\RabbitMqLib\Nijntje.Test" Presentation="&amp;lt;Nijntje.Test&amp;gt;" /&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=8d172ef3_002D7f61_002D4ea1_002D8574_002D70a7876ecb08/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="All tests from &amp;lt;Nijntje.Test&amp;gt;" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=8d172ef3_002D7f61_002D4ea1_002D8574_002D70a7876ecb08/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="All tests from &amp;lt;Nijntje.Test&amp;gt;" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
   &lt;Or&gt;&#xD;
     &lt;Project Location="C:\Users\luuks\SoftwareProjects\RiderProjects\minor2025\W08D35\RabbitMqLib\Nijntje.Test" Presentation="&amp;lt;Nijntje.Test&amp;gt;" /&gt;&#xD;
     &lt;TestAncestor&gt;&#xD;
@@ -23,6 +23,6 @@
     &lt;TestId&gt;MSTest::0B177F86-AEB0-4B00-8AF9-E35982C8DDDB::net9.0::Nijntje.Test.Messaging.BasicSender_test&lt;/TestId&gt;&#xD;
   &lt;/TestAncestor&gt;&#xD;
 &lt;/SessionState&gt;</s:String>
-	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=f8943e81_002D233e_002D4aa8_002D98cd_002D192ee2bc60a6/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" Name="Session" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
-  &lt;Project Location="C:\Users\luuks\SoftwareProjects\RiderProjects\minor2025\W08D35\RabbitMqLib\Nijntje.Test" Presentation="&amp;lt;Nijntje.Test&amp;gt;" /&gt;&#xD;
+	<s:String x:Key="/Default/Environment/UnitTesting/UnitTestSessionStore/Sessions/=f8943e81_002D233e_002D4aa8_002D98cd_002D192ee2bc60a6/@EntryIndexedValue">&lt;SessionState ContinuousTestingMode="0" IsActive="True" Name="Session" xmlns="urn:schemas-jetbrains-com:jetbrains-ut-session"&gt;&#xD;
+  &lt;Project Location="C:\Users\Sverr\RiderProjects\SverreDraaisma\RabbitMqLib\Nijntje.Test" Presentation="&amp;lt;Nijntje.Test&amp;gt;" /&gt;&#xD;
 &lt;/SessionState&gt;</s:String></wpf:ResourceDictionary>

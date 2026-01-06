@@ -22,13 +22,17 @@ public class NijntjeRouter: INijntjeRouter
     }
     public void Route(EventMessage eventMessage)
     {
+        List<Task> tasks = [];
+        
         foreach (var handler in FindHandlers(eventMessage.Topic))
         {
             _logger.LogInformation("Dispatching event with topic {topic} to handler with topic {handlerTopic}"
                 , handler.Topic, 
                 eventMessage.Topic);
-            handler.Dispatch(eventMessage).Wait();
+            tasks.Add(handler.Dispatch(eventMessage));
         }
+        
+        Task.WhenAll(tasks).Wait();
     }
 
     private IEnumerable<IHandlerInvoker> FindHandlers(string topic)

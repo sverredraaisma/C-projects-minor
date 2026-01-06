@@ -8,6 +8,7 @@ public interface INijntjeContext : IDisposable
     
     string ExchangeName { get; }
     string QueueName { get; }
+    bool Durable { get; }
 
     IChannel CreateChannel();
 }

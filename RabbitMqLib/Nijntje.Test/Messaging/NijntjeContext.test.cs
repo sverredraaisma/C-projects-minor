@@ -80,6 +80,7 @@ public class NijntjeContext_test
         var mockOptions = new Mock<INijntjeOptions>();
         mockOptions.Setup(f =>  f.QueueName ).Returns("queueName");
         mockOptions.Setup(f => f.ExchangeName).Returns("exchangeName");
+        mockOptions.Setup(f => f.Durable).Returns(true);
         var mockFactory = new Mock<IConnectionFactory>();
         
         connectionMock

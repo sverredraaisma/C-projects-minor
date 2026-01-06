@@ -8,41 +8,34 @@ namespace Nijntje.Config;
 
 public static class AddNijntjeExtension
 {
-    public static IHostBuilder AddNijntje(this IHostBuilder builder)
-    {
-        var options = new NijntjeOptions
-        {
-            ExchangeName = Environment.GetEnvironmentVariable("Nijntje_ExchangeName") ?? "MVM.DefaultExchange",
-            QueueName    = Environment.GetEnvironmentVariable("Nijntje_QueueName") ?? "MVM.DefaultQueue",
-            HostName     = Environment.GetEnvironmentVariable("Nijntje_HostName") ?? "localhost",
-            Port         = int.TryParse(Environment.GetEnvironmentVariable("Nijntje_Port"), out var port) ? port : 5672,
-            UserName     = Environment.GetEnvironmentVariable("Nijntje_UserName") ?? "admin",
-            Password     = Environment.GetEnvironmentVariable("Nijntje_Password") ?? "admin"
-        };
-        
-        return AddNijntje(builder, options);
-    }
+    public static IHostBuilder AddNijntje(this IHostBuilder builder) =>
+        AddNijntje(builder, NijntjeOptions.GetFromEnvironment());
     
-    public static IHostBuilder AddNijntje(this IHostBuilder builder, INijntjeOptions options)
+    public static IHostBuilder AddNijntje(this IHostBuilder builder, bool noHostedService) =>
+        AddNijntje(builder, NijntjeOptions.GetFromEnvironment(), noHostedService);
+    
+    public static IHostBuilder AddNijntje(this IHostBuilder builder, INijntjeOptions options, bool noHostedService = false) =>
+        builder.ConfigureServices((_, services) => services.AddNijntjeServices(options, noHostedService));
+    
+    public static IServiceCollection AddNijntjeServices(this IServiceCollection services, INijntjeOptions options, bool noHostedService = false)
     {
-        builder.ConfigureServices((hostContext, services) =>
-        {
-            services.AddSingleton<INijntjeOptions>(options);
-            services.AddSingleton<INijntjeContext, NijntjeContext>();
-            services.AddTransient<IBasicSender, BasicSender>();
-            services.AddTransient<IBasicReceiver, BasicReceiver>();
+        services.AddSingleton(options);
+        services.AddSingleton<INijntjeContext, NijntjeContext>();
+        services.AddTransient<IBasicSender, BasicSender>();
+        services.AddTransient<IBasicReceiver, BasicReceiver>();
+        
+        if (!noHostedService)
             services.AddHostedService<NijntjeHostedService>();
 
-            services.AddTransient<INijntjePublisher, NijntjePublisher>();
+        services.AddTransient<INijntjePublisher, NijntjePublisher>();
 
-            services.AddTransient<ITypeFinder, TypeFinder>();
-            services.AddTransient<IRuntimeBuilder, RuntimeBuilder>();
-            services.AddTransient<INijntjeRouter>(sp =>
-                sp.GetRequiredService<IRuntimeBuilder>()
-                    .DiscoverAndRegisterAllEventListeners()
-                    .Build());
-        });
+        services.AddTransient<ITypeFinder, TypeFinder>();
+        services.AddTransient<IRuntimeBuilder, RuntimeBuilder>();
+        services.AddTransient<INijntjeRouter>(sp =>
+            sp.GetRequiredService<IRuntimeBuilder>()
+                .DiscoverAndRegisterAllEventListeners()
+                .Build());
 
-        return builder;
+        return services;
     }
 }
