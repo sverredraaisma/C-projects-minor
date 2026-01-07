@@ -12,10 +12,8 @@ public class TypeFinder: ITypeFinder
     
     private IEnumerable<Assembly> GetRefencingAssemblies()
     {
-        string thisAssemblyName = GetType().Assembly.FullName;
-
         var result = from library in DependencyContext.Default.RuntimeLibraries
-            where library.Dependencies.Any(d => d.Name.StartsWith(thisAssemblyName!))
+            where library.Dependencies.Any(d => d.Name.StartsWith("Nijntje"))
             select Assembly.Load(new AssemblyName(library.Name));
         return result;
     }
